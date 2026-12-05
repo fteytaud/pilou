@@ -1,0 +1,14 @@
+{
+  "name": "Pilou – jeux pour apprendre",
+  "short_name": "Pilou",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#c9ecff",
+  "theme_color": "#c9ecff",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

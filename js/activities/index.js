@@ -1,0 +1,27 @@
+import imagier from './imagier.js';
+import ouest from './ouest.js';
+import couleurs from './couleurs.js';
+import formes from './formes.js';
+import ombres from './ombres.js';
+import grandPetit from './grand-petit.js';
+import petitsNombres from './petits-nombres.js';
+import syllabes from './syllabes.js';
+import sonInitial from './son-initial.js';
+import rimes from './rimes.js';
+import lettres from './lettres.js';
+import tracer from './tracer.js';
+import lire from './lire.js';
+import compter from './compter.js';
+import nombres from './nombres.js';
+import additions from './additions.js';
+import suites from './suites.js';
+import memory from './memory.js';
+
+// Pour ajouter une activité : créer un fichier sur le modèle des autres, l'ajouter ici et dans sw.js.
+// L'ordre est celui de la carte : d'abord le langage, puis les maths, puis les jeux.
+export const ACTIVITIES = [
+  imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
+  syllabes, sonInitial, rimes, lettres, tracer, lire,
+  compter, nombres, additions, suites,
+  memory,
+];

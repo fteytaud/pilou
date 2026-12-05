@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#c9ecff"/>
+  <circle cx="256" cy="420" r="230" fill="#fff4cf"/>
+  <ellipse cx="256" cy="290" rx="150" ry="160" fill="#8d6e63"/>
+  <ellipse cx="256" cy="330" rx="95" ry="110" fill="#d7ccc8"/>
+  <polygon points="130,170 165,90 205,160" fill="#8d6e63"/>
+  <polygon points="382,170 347,90 307,160" fill="#8d6e63"/>
+  <circle cx="200" cy="230" r="58" fill="#fff"/>
+  <circle cx="312" cy="230" r="58" fill="#fff"/>
+  <circle cx="205" cy="235" r="28" fill="#3b2f5c"/>
+  <circle cx="307" cy="235" r="28" fill="#3b2f5c"/>
+  <circle cx="215" cy="224" r="9" fill="#fff"/>
+  <circle cx="317" cy="224" r="9" fill="#fff"/>
+  <polygon points="236,282 276,282 256,318" fill="#ffb300"/>
+</svg>

@@ -1,0 +1,103 @@
+# 🦉 Pilou – jeux pour apprendre
+
+Petits jeux éducatifs pour la maternelle et le CP, utilisables sur ordinateur, tablette et téléphone.
+Les consignes sont dites à voix haute : l'enfant n'a pas besoin de savoir lire.
+
+## Lancer l'application
+
+```bash
+cd ~/repos/homeschool
+python3 -m http.server 8000
+```
+
+Puis ouvrir <http://localhost:8000>. Au premier lancement, l'espace parents s'ouvre pour créer les profils.
+
+> On ne peut pas simplement double-cliquer sur `index.html` : les navigateurs bloquent les modules JavaScript en `file://`.
+
+### Sur une tablette ou un téléphone
+
+- **Pour essayer, sur le réseau de la maison** : lancer le serveur avec `python3 -m http.server 8000 --bind 0.0.0.0`
+  et ouvrir `http://<IP-du-PC>:8000` sur la tablette. Ça fonctionne, mais sans installation ni mode hors ligne
+  (ceux-ci exigent du HTTPS). Sous WSL, il faut en plus autoriser le port côté Windows.
+- **Pour un usage durable** : héberger le dossier en HTTPS (GitHub Pages, Netlify… c'est gratuit et statique),
+  puis « Ajouter à l'écran d'accueil ». L'application marche alors hors ligne, en plein écran.
+
+Les données (profils, progrès, autocollants) restent **sur chaque appareil** (localStorage) : pas de compte, rien n'est envoyé.
+
+## Les activités
+
+| Activité | Classes | Ce qu'on travaille | Niveaux de difficulté |
+|---|---|---|---|
+| 🐮 L'imagier des animaux | TPS, PS | vocabulaire, écoute (exploration libre) | 4 → 6 → 8 animaux |
+| 🔎 Où est… ? | TPS, PS | vocabulaire, désigner | 2 → 3 → 4 images, objets ajoutés |
+| 🎨 Les couleurs | TPS, PS, MS | reconnaître les couleurs | 4 → 6 → 10 couleurs |
+| 🔺 Les formes | TPS, PS, MS | rond, carré, triangle… losange, ovale | 3 → 5 → 8 formes |
+| 👤 Les ombres | TPS, PS, MS | discrimination visuelle | 2 → 3 → 4 silhouettes |
+| 🐘 Grand ou petit ? | TPS, PS, MS | comparer des tailles | écarts de taille de plus en plus fins |
+| 🖐️ Un, deux, trois | TPS, PS | petites quantités | 1 à 3, puis 1 à 5 |
+| 👏 Les syllabes | MS, GS, CP | taper les syllabes d'un mot | mots de 2 → 3 → 4 syllabes |
+| 👂 Le premier son | GS, CP | son d'attaque | 2 → 3 → 4 images |
+| 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 images |
+| 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
+| ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
+| 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |
+| 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
+| 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 |
+| ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 |
+| 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
+| 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
+
+**Séance** : 5 questions (moins pour l'imagier et le memory), puis un autocollant pour l'album.
+**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory), −1 après 2 difficultés d'affilée.
+La montée de niveau est annoncée à l'enfant.
+On peut aussi le régler à la main dans *Espace parents → Progrès*.
+**Limite quotidienne** : réglable par enfant (Pilou « va dormir » quand elle est atteinte).
+
+L'espace parents est protégé par une multiplication (7 × 8…), pour que les enfants n'y aillent pas par hasard.
+
+## Mettre sa propre voix
+
+**Dans l'application** : *Espace parents → Enregistrer ma voix*. Appuie sur ● Enregistrer, dis la phrase, puis ■ Stop.
+Ta voix remplace aussitôt la synthèse pour cette phrase. Les silences sont coupés et le volume égalisé automatiquement.
+Les phrases les plus fréquentes (félicitations, consignes) sont proposées d'emblée ; les autres apparaissent dès que
+les enfants les ont entendues. Il faut une adresse sécurisée pour accéder au micro (`localhost` ou `https://`).
+
+Ces enregistrements restent **sur l'appareil** (IndexedDB du navigateur). Pour les avoir partout :
+1. les télécharger (bouton ⬇, fichiers `.wav` déjà nommés correctement) ;
+2. les mettre dans `audio/voix/` ;
+3. lancer `python3 tools/audio_manifest.py`.
+
+On peut aussi y déposer des enregistrements faits ailleurs (mp3, m4a, wav ; évite ogg/webm que l'iPad ne lit pas),
+avec le nom de fichier indiqué dans la liste. Ordre de priorité : enregistrement de l'appareil 🎙️, puis fichier 📁, puis synthèse.
+
+**Qualité de la synthèse vocale** : elle dépend de l'appareil. Les voix « Natural » d'Edge, « Google français »
+de Chrome, ou Amélie/Thomas sur iPad sont bonnes. Le choix de la voix et la vitesse se règlent dans l'espace parents.
+
+## Écriture cursive
+
+La cursive utilise la police **Playwrite FR Trad** (écriture scolaire française traditionnelle, licence libre SIL OFL :
+`fonts/OFL.txt`), incluse dans l'application pour fonctionner hors ligne.
+
+## Modifier le contenu
+
+- `js/data.js` : les mots, images (emoji), couleurs, autocollants. Pour les syllabes, le champ `s` contient la
+  prononciation de chaque syllabe pour la synthèse vocale (on écrit parfois un homophone : `['ba', 'tôt']` pour *bateau*).
+- `js/activities/` : une activité par fichier. Pour en créer une, copier une activité existante et l'ajouter
+  dans `js/activities/index.js` (et dans la liste `ASSETS` de `sw.js` pour le hors ligne).
+
+## Organisation du code
+
+Pas de dépendance ni d'étape de compilation : HTML, CSS et JavaScript (modules ES).
+
+```
+index.html, manifest.webmanifest, sw.js   page, installation, hors ligne
+css/style.css
+js/app.js        écrans : accueil, carte, récompense, album, espace parents
+js/runner.js     déroulement d'une séance, niveau adaptatif, questions à choix
+js/speech.js     voix (enregistrement sinon synthèse)
+js/recorder.js   enregistrement au micro, nettoyage du son, stockage local
+js/sound.js      bruitages synthétisés
+js/storage.js    sauvegarde locale
+js/data.js       contenu
+js/activities/   les jeux
+```
