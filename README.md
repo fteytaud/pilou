@@ -30,8 +30,8 @@ Les données (profils, progrès, autocollants) restent **sur chaque appareil** (
 |---|---|---|---|
 | 🐮 L'imagier des animaux | TPS, PS | vocabulaire, écoute (exploration libre) | 4 → 6 → 8 animaux |
 | 🔎 Où est… ? | TPS, PS | vocabulaire, désigner | 2 → 3 → 4 images, objets ajoutés |
-| 🎨 Les couleurs | TPS, PS, MS | reconnaître les couleurs | 4 → 6 → 10 couleurs |
-| 🔺 Les formes | TPS, PS, MS | rond, carré, triangle… losange, ovale | 3 → 5 → 8 formes |
+| 🎨 Les couleurs | TPS, PS, MS | reconnaître les couleurs | 4 → 6 → 11 couleurs |
+| 🔺 Les formes | TPS, PS, MS | rond, carré, triangle… losange, ovale, croix | 3 → 5 → 10 formes |
 | 👤 Les ombres | TPS, PS, MS | discrimination visuelle | 2 → 3 → 4 silhouettes |
 | 🐘 Grand ou petit ? | TPS, PS, MS | comparer des tailles | écarts de taille de plus en plus fins |
 | 🖐️ Un, deux, trois | TPS, PS | petites quantités | 1 à 3, puis 1 à 5 |

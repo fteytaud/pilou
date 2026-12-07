@@ -17,6 +17,17 @@ export const ANIMALS = [
   { name: 'le serpent', w: 'serpent', e: '🐍', cri: 'Sssss !' },
   { name: 'le loup', w: 'loup', e: '🐺', cri: 'Ahouuu !' },
   { name: 'le singe', w: 'singe', e: '🐒', cri: 'Hou hou ha ha !' },
+  { name: 'la chèvre', w: 'chèvre', e: '🐐', cri: 'Mêêê !' },
+  { name: "l'ours", w: 'ours', e: '🐻', cri: 'Grrr !' },
+  { name: 'le tigre', w: 'tigre', e: '🐯', cri: 'Grraou !' },
+  { name: "l'éléphant", w: 'éléphant', e: '🐘', cri: 'Pouuuh !' },
+  { name: 'le poussin', w: 'poussin', e: '🐥', cri: 'Piou piou !' },
+  { name: 'la dinde', w: 'dinde', e: '🦃', cri: 'Glou glou !' },
+  { name: "l'oiseau", w: 'oiseau', e: '🐦', cri: 'Cui cui !' },
+  { name: 'le dauphin', w: 'dauphin', e: '🐬', cri: 'Hi hi hi !' },
+  { name: 'la baleine', w: 'baleine', e: '🐳', cri: 'Pschhh !' },
+  { name: 'le crocodile', w: 'crocodile', e: '🐊', cri: 'Clac clac !' },
+  { name: 'le moustique', w: 'moustique', e: '🦟', cri: 'Zzzzz !' },
 ];
 
 export const OBJECTS = [
@@ -36,6 +47,31 @@ export const OBJECTS = [
   { name: 'le camion', e: '🚚' },
   { name: 'la glace', e: '🍦' },
   { name: 'le train', e: '🚂' },
+  { name: 'le parapluie', e: '☂️' },
+  { name: 'la fraise', e: '🍓' },
+  { name: 'le vélo', e: '🚲' },
+  { name: 'la carotte', e: '🥕' },
+  { name: 'le chapeau', e: '🎩' },
+  { name: 'la clé', e: '🔑' },
+  { name: 'le crayon', e: '✏️' },
+  { name: 'la tasse', e: '☕' },
+  { name: 'le cadeau', e: '🎁' },
+  { name: 'la fusée', e: '🚀' },
+  { name: "l'étoile", e: '⭐' },
+  { name: 'le nounours', e: '🧸' },
+  { name: 'la guitare', e: '🎸' },
+  { name: 'le tambour', e: '🥁' },
+  { name: 'la poire', e: '🍐' },
+  { name: 'le fromage', e: '🧀' },
+  { name: 'la cuillère', e: '🥄' },
+  { name: 'la chaussette', e: '🧦' },
+  { name: 'la casquette', e: '🧢' },
+  { name: 'la pizza', e: '🍕' },
+  { name: 'le téléphone', e: '📱' },
+  { name: "l'arbre", e: '🌳' },
+  { name: 'le nuage', e: '☁️' },
+  { name: 'le cerf-volant', e: '🪁' },
+  { name: 'la montre', e: '⌚' },
 ];
 
 // Les 4 premières pour le niveau 1, les 6 premières pour le niveau 2, toutes ensuite.
@@ -50,6 +86,7 @@ export const COLORS = [
   { name: 'marron', hex: '#795548' },
   { name: 'noir', hex: '#263238' },
   { name: 'blanc', hex: '#ffffff' },
+  { name: 'gris', hex: '#9e9e9e' },
 ];
 
 // w : le mot ; s : les syllabes ORALES telles que la synthèse vocale doit les dire.
@@ -65,6 +102,17 @@ export const SYLLABLE_WORDS = [
   { w: 'train', e: '🚆', s: ['train'] },
   { w: 'loup', e: '🐺', s: ['loup'] },
   { w: 'lait', e: '🥛', s: ['lait'] },
+  { w: 'chien', e: '🐶', s: ['chien'] },
+  { w: 'main', e: '✋', s: ['main'] },
+  { w: 'pied', e: '🦶', s: ['pied'] },
+  { w: 'clé', e: '🔑', s: ['clé'] },
+  { w: 'fleur', e: '🌸', s: ['fleur'] },
+  { w: 'ours', e: '🐻', s: ['ours'] },
+  { w: 'vache', e: '🐄', s: ['vache'] },
+  { w: 'poule', e: '🐔', s: ['poule'] },
+  { w: 'lune', e: '🌙', s: ['lune'] },
+  { w: 'dent', e: '🦷', s: ['dent'] },
+  { w: 'singe', e: '🐒', s: ['singe'] },
 
   { w: 'lapin', e: '🐰', s: ['la', 'pin'] },
   { w: 'cochon', e: '🐷', s: ['co', 'chon'] },
@@ -79,6 +127,16 @@ export const SYLLABLE_WORDS = [
   { w: 'sapin', e: '🎄', s: ['sa', 'pin'] },
   { w: 'chapeau', e: '🎩', s: ['cha', 'pot'] },
   { w: 'vélo', e: '🚲', s: ['vé', 'lot'] },
+  { w: 'canard', e: '🦆', s: ['cas', 'nard'] },
+  { w: 'cadeau', e: '🎁', s: ['cas', 'dos'] },
+  { w: 'tortue', e: '🐢', s: ['tort', 'tu'] },
+  { w: 'moto', e: '🏍️', s: ['mot', 'tôt'] },
+  { w: 'café', e: '☕', s: ['cas', 'fée'] },
+  { w: 'panda', e: '🐼', s: ['pan', 'da'] },
+  { w: 'tambour', e: '🥁', s: ['tant', 'bourre'] },
+  { w: 'poussin', e: '🐥', s: ['pou', 'sein'] },
+  { w: 'bonbon', e: '🍬', s: ['bon', 'bon'] },
+  { w: 'pinceau', e: '🖌️', s: ['pin', 'seau'] },
 
   { w: 'papillon', e: '🦋', s: ['pas', 'pie', 'yon'] },
   { w: 'chocolat', e: '🍫', s: ['chaud', 'co', 'la'] },
@@ -89,40 +147,41 @@ export const SYLLABLE_WORDS = [
   { w: 'parapluie', e: '☂️', s: ['pas', 'ra', 'pluie'] },
   { w: 'éléphant', e: '🐘', s: ['é', 'lait', 'fan'] },
   { w: 'pantalon', e: '👖', s: ['pan', 'ta', 'long'] },
+  { w: 'perroquet', e: '🦜', s: ['paire', 'rot', 'quai'] },
+  { w: 'coccinelle', e: '🐞', s: ['coq', 'si', 'nelle'] },
+  { w: 'champignon', e: '🍄', s: ['champ', 'pie', 'gnon'] },
+  { w: 'avocat', e: '🥑', s: ['a', 'veau', 'cas'] },
+  { w: 'hérisson', e: '🦔', s: ['é', 'riz', 'son'] },
+  { w: 'kimono', e: '👘', s: ['qui', 'mot', 'nos'] },
 
   { w: 'ordinateur', e: '💻', s: ['or', 'dit', 'na', 'teur'] },
   { w: 'hélicoptère', e: '🚁', s: ['é', 'lit', 'cop', 'terre'] },
   { w: 'télévision', e: '📺', s: ['thé', 'lait', 'vie', 'zion'] },
   { w: 'alligator', e: '🐊', s: ['a', 'lit', 'ga', 'tort'] },
+  { w: 'rhinocéros', e: '🦏', s: ['riz', 'nos', 'ses', 'rosse'] },
+  { w: 'locomotive', e: '🚂', s: ['lot', 'co', 'mot', 'tive'] },
+  { w: 'hippopotame', e: '🦛', s: ['y', 'pot', 'pot', 'tame'] },
 ];
 
 // Mots regroupés par son initial (attaque).
 export const INITIAL_SOUNDS = [
-  { son: 'm', words: [['moto', '🏍️'], ['maison', '🏠'], ['mouton', '🐑'], ['main', '✋'], ['melon', '🍈'], ['montagne', '🏔️']] },
-  { son: 'p', words: [['pomme', '🍎'], ['poisson', '🐟'], ['papillon', '🦋'], ['pain', '🍞'], ['pied', '🦶'], ['poule', '🐔'], ['pizza', '🍕']] },
-  { son: 's', words: [['soleil', '☀️'], ['singe', '🐒'], ['sapin', '🎄'], ['serpent', '🐍'], ['souris', '🐭']] },
+  { son: 'm', words: [['moto', '🏍️'], ['maison', '🏠'], ['mouton', '🐑'], ['main', '✋'], ['melon', '🍈'], ['montagne', '🏔️'], ['mouche', '🪰'], ['maïs', '🌽'], ['manteau', '🧥']] },
+  { son: 'p', words: [['pomme', '🍎'], ['poisson', '🐟'], ['papillon', '🦋'], ['pain', '🍞'], ['pied', '🦶'], ['poule', '🐔'], ['pizza', '🍕'], ['panda', '🐼'], ['parapluie', '☂️'], ['poire', '🍐']] },
+  { son: 's', words: [['soleil', '☀️'], ['singe', '🐒'], ['sapin', '🎄'], ['serpent', '🐍'], ['souris', '🐭'], ['salade', '🥗'], ['saucisse', '🌭']] },
   { son: 'l', words: [['lapin', '🐰'], ['lune', '🌙'], ['lion', '🦁'], ['lit', '🛏️'], ['loup', '🐺'], ['livre', '📕'], ['lunettes', '👓']] },
-  { son: 'b', words: [['ballon', '🎈'], ['bateau', '⛵'], ['banane', '🍌'], ['bus', '🚌'], ['bébé', '👶'], ['bougie', '🕯️']] },
-  { son: 'ch', words: [['chat', '🐱'], ['chien', '🐶'], ['chapeau', '🎩'], ['chocolat', '🍫'], ['chaussure', '👟'], ['champignon', '🍄']] },
-  { son: 'f', words: [['feu', '🔥'], ['fusée', '🚀'], ['fraise', '🍓'], ['fleur', '🌸'], ['fromage', '🧀'], ['fourchette', '🍴']] },
-  { son: 'r', words: [['robot', '🤖'], ['roi', '🤴'], ['renard', '🦊'], ['radio', '📻'], ['requin', '🦈'], ['raisin', '🍇']] },
-  { son: 'v', words: [['vache', '🐄'], ['voiture', '🚗'], ['vélo', '🚲'], ['valise', '🧳'], ['volcan', '🌋']] },
-  { son: 't', words: [['tomate', '🍅'], ['tortue', '🐢'], ['train', '🚆'], ['tigre', '🐯'], ['téléphone', '📱'], ['tambour', '🥁']] },
+  { son: 'b', words: [['ballon', '🎈'], ['bateau', '⛵'], ['banane', '🍌'], ['bus', '🚌'], ['bébé', '👶'], ['bougie', '🕯️'], ['bonbon', '🍬'], ['balai', '🧹'], ['baleine', '🐳']] },
+  { son: 'ch', words: [['chat', '🐱'], ['chien', '🐶'], ['chapeau', '🎩'], ['chocolat', '🍫'], ['chaussure', '👟'], ['champignon', '🍄'], ['cheval', '🐴'], ['chemise', '👔'], ['chaussette', '🧦']] },
+  { son: 'f', words: [['feu', '🔥'], ['fusée', '🚀'], ['fraise', '🍓'], ['fleur', '🌸'], ['fromage', '🧀'], ['fourchette', '🍴'], ['fantôme', '👻'], ['fourmi', '🐜']] },
+  { son: 'r', words: [['robot', '🤖'], ['roi', '🤴'], ['renard', '🦊'], ['radio', '📻'], ['requin', '🦈'], ['raisin', '🍇'], ['rose', '🌹'], ['règle', '📏']] },
+  { son: 'v', words: [['vache', '🐄'], ['voiture', '🚗'], ['vélo', '🚲'], ['valise', '🧳'], ['volcan', '🌋'], ['violon', '🎻'], ['vampire', '🧛']] },
+  { son: 't', words: [['tomate', '🍅'], ['tortue', '🐢'], ['train', '🚆'], ['tigre', '🐯'], ['téléphone', '📱'], ['tambour', '🥁'], ['tente', '⛺']] },
+  { son: 'k', words: [['koala', '🐨'], ['canard', '🦆'], ['camion', '🚚'], ['cadeau', '🎁'], ['carotte', '🥕'], ['couteau', '🔪'], ['cactus', '🌵']] },
+  { son: 'd', words: [['dent', '🦷'], ['dauphin', '🐬'], ['dé', '🎲'], ['dragon', '🐉'], ['dinosaure', '🦕'], ['douche', '🚿']] },
+  { son: 'n', words: [['nez', '👃'], ['nuage', '☁️'], ['neige', '❄️'], ['nounours', '🧸']] },
+  { son: 'g', words: [['gâteau', '🎂'], ['gorille', '🦍'], ['guitare', '🎸'], ['gant', '🧤'], ['goutte', '💧']] },
+  { son: 'j', words: [['girafe', '🦒'], ['jus', '🧃'], ['journal', '📰'], ['jongleur', '🤹'], ['gilet', '🦺']] },
 ].map(g => ({ son: g.son, words: g.words.map(([w, e]) => ({ w, e })) }));
 
-export const COUNT_ITEMS = [
-  { e: '🍎', pl: 'pommes' },
-  { e: '⭐', pl: 'étoiles' },
-  { e: '🎈', pl: 'ballons' },
-  { e: '🐟', pl: 'poissons' },
-  { e: '🌸', pl: 'fleurs' },
-  { e: '🚗', pl: 'voitures' },
-  { e: '🦆', pl: 'canards' },
-  { e: '🍓', pl: 'fraises' },
-  { e: '🐞', pl: 'coccinelles' },
-  { e: '🧁', pl: 'gâteaux' },
-  { e: '🐥', pl: 'poussins' },
-];
 
 export const STICKERS = [
   '🦄', '🐙', '🦖', '🦕', '🐳', '🐬', '🦋', '🐞', '🌈', '⭐', '🚀', '🛸',
@@ -166,6 +225,8 @@ export const SHAPES = [
   { name: 'le rectangle', svg: '<rect x="4" y="27" width="92" height="46" rx="3"/>' },
   { name: 'le losange', svg: '<polygon points="50,4 88,50 50,96 12,50"/>' },
   { name: "l'ovale", svg: '<ellipse cx="50" cy="50" rx="46" ry="29"/>' },
+  { name: 'la croix', svg: '<polygon points="35,6 65,6 65,35 94,35 94,65 65,65 65,94 35,94 35,65 6,65 6,35 35,35"/>' },
+  { name: 'le demi-cercle', svg: '<path d="M4 72 A46 46 0 0 1 96 72 Z"/>' },
 ];
 
 // Pour « Montre deux pommes », « une pomme »…
@@ -179,7 +240,25 @@ export const QTY_ITEMS = [
   { e: '🦆', s: 'canard', pl: 'canards', f: false },
   { e: '🍓', s: 'fraise', pl: 'fraises', f: true },
   { e: '🐥', s: 'poussin', pl: 'poussins', f: false },
+  { e: '🐞', s: 'coccinelle', pl: 'coccinelles', f: true },
+  { e: '🧁', s: 'gâteau', pl: 'gâteaux', f: false },
+  { e: '🍌', s: 'banane', pl: 'bananes', f: true },
+  { e: '🐢', s: 'tortue', pl: 'tortues', f: true },
+  { e: '🐝', s: 'abeille', pl: 'abeilles', f: true },
+  { e: '🍪', s: 'biscuit', pl: 'biscuits', f: false },
+  { e: '🍋', s: 'citron', pl: 'citrons', f: false },
+  { e: '🦋', s: 'papillon', pl: 'papillons', f: false },
+  { e: '🥕', s: 'carotte', pl: 'carottes', f: true },
+  { e: '🐌', s: 'escargot', pl: 'escargots', f: false },
+  { e: '🍄', s: 'champignon', pl: 'champignons', f: false },
+  { e: '🐑', s: 'mouton', pl: 'moutons', f: false },
+  { e: '🚲', s: 'vélo', pl: 'vélos', f: false },
+  { e: '🐸', s: 'grenouille', pl: 'grenouilles', f: true },
+  { e: '⚽', s: 'ballon de foot', pl: 'ballons de foot', f: false },
 ];
+
+// Les mêmes objets servent à compter.
+export const COUNT_ITEMS = QTY_ITEMS;
 
 // Nom des lettres tel que la voix doit le dire.
 export const LETTER_NAMES = {
@@ -201,6 +280,8 @@ const SYL_SAY = {
   va: 'va', vi: 'vie', vo: 'veau', vu: 'vu', vé: 'vé',
   fa: 'fa', fi: 'fi', fo: 'faux', fu: 'fut', fé: 'fée',
   na: 'na', ni: 'nid', no: 'nos', nu: 'nu', né: 'nez',
+  ba: 'bas', bi: 'bi', bo: 'beau', bu: 'bu', bé: 'bé',
+  da: 'da', di: 'dit', do: 'dos', du: 'du', dé: 'dé',
 };
 export const SYLLABLES = Object.entries(SYL_SAY).map(([w, say]) => ({ w, say, c: w[0], v: w.slice(1) }));
 
@@ -208,27 +289,37 @@ export const SYLLABLES = Object.entries(SYL_SAY).map(([w, say]) => ({ w, say, c:
 export const READ_WORDS = [
   // niveau 2 : uniquement des syllabes simples (consonne + voyelle)
   [['moto', '🏍️'], ['vélo', '🚲'], ['lit', '🛏️'], ['lune', '🌙'], ['tomate', '🍅'], ['salade', '🥗'], ['lama', '🦙'],
-   ['kiwi', '🥝'], ['robe', '👗'], ['radio', '📻'], ['bébé', '👶'], ['café', '☕'], ['tulipe', '🌷'], ['rat', '🐀'], ['bol', '🥣']],
+   ['kiwi', '🥝'], ['robe', '👗'], ['radio', '📻'], ['bébé', '👶'], ['café', '☕'], ['tulipe', '🌷'], ['rat', '🐀'], ['bol', '🥣'],
+   ['judo', '🥋'], ['pilule', '💊'], ['pirate', '🏴‍☠️'], ['malade', '🤒'], ['canapé', '🛋️'], ['cabane', '🛖'], ['kimono', '👘']],
   // niveau 3 : sons ou, on, an, in, ch, oi, ai, eu, au, eau
   [['chat', '🐱'], ['poule', '🐔'], ['loup', '🐺'], ['mouton', '🐑'], ['lapin', '🐰'], ['ballon', '🎈'], ['roi', '🤴'],
    ['maison', '🏠'], ['chien', '🐶'], ['poisson', '🐟'], ['gant', '🧤'], ['dent', '🦷'], ['feu', '🔥'], ['fleur', '🌸'],
-   ['cadeau', '🎁'], ['bateau', '⛵'], ['train', '🚆'], ['poire', '🍐'], ['chapeau', '🎩'], ['banane', '🍌'], ['cochon', '🐷']],
+   ['cadeau', '🎁'], ['bateau', '⛵'], ['train', '🚆'], ['poire', '🍐'], ['chapeau', '🎩'], ['banane', '🍌'], ['cochon', '🐷'],
+   ['oiseau', '🐦'], ['couteau', '🔪'], ['mouche', '🪰'], ['bouche', '👄'], ['soupe', '🍲'], ['vache', '🐄'], ['cheval', '🐴'],
+   ['chemise', '👔'], ['pain', '🍞'], ['main', '✋'], ['singe', '🐒'], ['manteau', '🧥'], ['renard', '🦊'], ['orange', '🍊'],
+   ['sapin', '🎄'], ['citron', '🍋'], ['avion', '✈️'], ['camion', '🚚'], ['volcan', '🌋'], ['tambour', '🥁'], ['jambe', '🦵']],
   // niveau 4 : mots longs
   [['chocolat', '🍫'], ['papillon', '🦋'], ['escargot', '🐌'], ['dinosaure', '🦕'], ['girafe', '🦒'], ['crocodile', '🐊'],
-   ['tortue', '🐢'], ['citrouille', '🎃'], ['parapluie', '☂️'], ['ordinateur', '💻'], ['champignon', '🍄'], ['fourchette', '🍴']],
+   ['tortue', '🐢'], ['citrouille', '🎃'], ['parapluie', '☂️'], ['ordinateur', '💻'], ['champignon', '🍄'], ['fourchette', '🍴'],
+   ['éléphant', '🐘'], ['kangourou', '🦘'], ['tracteur', '🚜'], ['hélicoptère', '🚁'], ['pingouin', '🐧'], ['grenouille', '🐸'],
+   ['chaussette', '🧦'], ['téléphone', '📱'], ['coccinelle', '🐞'], ['hérisson', '🦔'], ['écureuil', '🐿️'], ['parachute', '🪂'],
+   ['trompette', '🎺'], ['tournesol', '🌻'], ['arc-en-ciel', '🌈']],
 ].map(list => list.map(([w, e]) => ({ w, e })));
 
 // Mots regroupés par rime (son final).
 export const RHYMES = [
-  { son: 'o', words: [['chapeau', '🎩'], ['bateau', '⛵'], ['vélo', '🚲'], ['moto', '🏍️'], ['gâteau', '🎂'], ['piano', '🎹'], ['cadeau', '🎁']] },
-  { son: 'on', words: [['ballon', '🎈'], ['mouton', '🐑'], ['poisson', '🐟'], ['cochon', '🐷'], ['avion', '✈️'], ['camion', '🚚'], ['citron', '🍋']] },
-  { son: 'in', words: [['lapin', '🐰'], ['sapin', '🎄'], ['pain', '🍞'], ['train', '🚆'], ['main', '✋'], ['raisin', '🍇'], ['requin', '🦈']] },
-  { son: 'é', words: [['bébé', '👶'], ['nez', '👃'], ['pied', '🦶'], ['fusée', '🚀'], ['café', '☕'], ['épée', '🗡️']] },
-  { son: 'ou', words: [['loup', '🐺'], ['hibou', '🦉'], ['kangourou', '🦘']] },
-  { son: 'i', words: [['lit', '🛏️'], ['souris', '🐭'], ['kiwi', '🥝'], ['ski', '🎿'], ['riz', '🍚'], ['parapluie', '☂️']] },
-  { son: 'a', words: [['chat', '🐱'], ['chocolat', '🍫'], ['pizza', '🍕'], ['panda', '🐼'], ['lama', '🦙']] },
-  { son: 'an', words: [['éléphant', '🐘'], ['serpent', '🐍'], ['dent', '🦷'], ['gant', '🧤'], ['volcan', '🌋']] },
-  { son: 'eur', words: [['fleur', '🌸'], ['ordinateur', '💻'], ['cœur', '❤️'], ['tracteur', '🚜']] },
+  { son: 'o', words: [['chapeau', '🎩'], ['bateau', '⛵'], ['vélo', '🚲'], ['moto', '🏍️'], ['gâteau', '🎂'], ['piano', '🎹'], ['cadeau', '🎁'], ['radio', '📻'], ['judo', '🥋'], ['manteau', '🧥'], ['couteau', '🔪']] },
+  { son: 'on', words: [['ballon', '🎈'], ['mouton', '🐑'], ['poisson', '🐟'], ['cochon', '🐷'], ['avion', '✈️'], ['camion', '🚚'], ['citron', '🍋'], ['champignon', '🍄'], ['bonbon', '🍬'], ['hérisson', '🦔']] },
+  { son: 'in', words: [['lapin', '🐰'], ['sapin', '🎄'], ['pain', '🍞'], ['train', '🚆'], ['main', '✋'], ['raisin', '🍇'], ['requin', '🦈'], ['dauphin', '🐬'], ['poussin', '🐥'], ['pingouin', '🐧']] },
+  { son: 'é', words: [['bébé', '👶'], ['nez', '👃'], ['pied', '🦶'], ['fusée', '🚀'], ['café', '☕'], ['épée', '🗡️'], ['clé', '🔑'], ['dé', '🎲'], ['canapé', '🛋️']] },
+  { son: 'ou', words: [['loup', '🐺'], ['hibou', '🦉'], ['kangourou', '🦘'], ['bisou', '😘'], ['caillou', '🪨']] },
+  { son: 'i', words: [['lit', '🛏️'], ['souris', '🐭'], ['kiwi', '🥝'], ['ski', '🎿'], ['riz', '🍚'], ['parapluie', '☂️'], ['fourmi', '🐜']] },
+  { son: 'a', words: [['chat', '🐱'], ['chocolat', '🍫'], ['pizza', '🍕'], ['panda', '🐼'], ['lama', '🦙'], ['avocat', '🥑'], ['koala', '🐨'], ['cinéma', '🎬']] },
+  { son: 'an', words: [['éléphant', '🐘'], ['serpent', '🐍'], ['dent', '🦷'], ['gant', '🧤'], ['volcan', '🌋'], ['enfant', '🧒'], ['ruban', '🎀'], ['océan', '🌊']] },
+  { son: 'eur', words: [['fleur', '🌸'], ['ordinateur', '💻'], ['cœur', '❤️'], ['tracteur', '🚜'], ['beurre', '🧈']] },
+  { son: 'ette', words: [['chaussette', '🧦'], ['fourchette', '🍴'], ['trompette', '🎺'], ['baguette', '🥖'], ['raquette', '🏸'], ['sucette', '🍭'], ['lunettes', '👓']] },
+  { son: 'ille', words: [['fille', '👧'], ['chenille', '🐛'], ['quille', '🎳'], ['gorille', '🦍'], ['myrtille', '🫐']] },
+  { son: 'eille', words: [['abeille', '🐝'], ['oreille', '👂'], ['bouteille', '🍾'], ['soleil', '☀️']] },
 ].map(g => ({ son: g.son, words: g.words.map(([w, e]) => ({ w, e })) }));
 
-export const PATTERN_ITEMS = ['🔴', '🔵', '🟡', '🟢', '⭐', '🍎', '🐱', '🌸', '🚗', '🐟'];
+export const PATTERN_ITEMS = ['🔴', '🔵', '🟡', '🟢', '🟣', '🟠', '⭐', '❤️', '🌙', '🍎', '🍌', '🐱', '🐶', '🌸', '🚗', '🐟', '⚽', '🦋'];
