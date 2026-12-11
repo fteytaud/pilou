@@ -19,7 +19,8 @@ export default {
   grades: ['MS', 'GS', 'CP'],
   maxLevel: 5,
   questions: 5,
-  startLevel: g => ({ MS: 1, GS: 1, CP: 2 }[g] ?? 1),
+  // En GS on démarre aux minuscules : les majuscules sont acquises en MS.
+  startLevel: g => ({ MS: 1, GS: 2, CP: 2 }[g] ?? 1),
 
   play(ctx) {
     const lvl = ctx.level;

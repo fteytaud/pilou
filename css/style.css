@@ -265,6 +265,29 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 .tenframe span { aspect-ratio: 1; border-radius: 50%; border: 4px dashed rgba(59, 47, 92, .25); }
 .tenframe span.on { background: var(--accent); border: 4px solid rgba(0, 0, 0, .15); }
 
+/* Combien il en manque ? */
+.want { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 999px; padding: 4px 24px; box-shadow: var(--shadow);
+  font-size: clamp(32px, 7vmin, 56px); }
+.want b { font-size: 1.3em; font-weight: 900; color: var(--accent); }
+.completers { display: flex; justify-content: center; gap: clamp(8px, 3vmin, 32px); }
+.completer { background: none; border: 0; padding: 0; cursor: pointer; width: clamp(110px, 24vmin, 200px); }
+.completer.die { width: clamp(110px, 22vmin, 180px); }
+.completer svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .12)); }
+.completer.left svg { transform: scaleX(-1); }
+
+/* La comptine */
+.sequence.numbers .n { font-weight: 900; min-width: 1.3em; text-align: center; border-radius: 16px; transition: background .2s, transform .2s; }
+.sequence.numbers .n.lit { background: var(--gold); transform: scale(1.15); }
+.num-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(6px, 1.5vmin, 14px); width: min(100%, 560px); }
+.num-tile { background: var(--card); border: 0; border-radius: 18px; box-shadow: var(--shadow); padding: clamp(8px, 2vmin, 16px) 0;
+  font: inherit; font-size: clamp(26px, 6vmin, 48px); font-weight: 800; color: var(--accent); cursor: pointer; transition: transform .15s; }
+.num-tile:active { transform: scale(.93); }
+.num-tile.done { background: #dff6dc; color: var(--good); }
+.num-tile.shake { animation: shake .4s; }
+.num-tile.boing { animation: boing .4s; }
+.num-tile.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
+.completer.boing { animation: boing .4s; }
+
 /* Lettres et lecture */
 .card.letter { font-family: "Arial Rounded MT Bold", "Arial", sans-serif; font-weight: 700; color: var(--ink); }
 .word { font-family: "Arial Rounded MT Bold", "Arial", sans-serif; font-size: clamp(56px, 13vmin, 120px); font-weight: 700;
