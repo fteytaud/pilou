@@ -23,6 +23,9 @@ Puis ouvrir <http://localhost:8000>. Au premier lancement, l'espace parents s'ou
   puis « Ajouter à l'écran d'accueil ». L'application marche alors hors ligne, en plein écran.
 
 Les données (profils, progrès, autocollants) restent **sur chaque appareil** (localStorage) : pas de compte, rien n'est envoyé.
+Elles sont enregistrées automatiquement après chaque question. Pour les passer d'un appareil à l'autre, ou les mettre à l'abri :
+*Espace parents → Sauvegarde* : **⬇ Sauvegarder les progrès** télécharge un fichier `pilou-progres-<date>.json`,
+**⬆ Restaurer** le recharge (il remplace alors les profils et progrès de l'appareil ; le choix de la voix est conservé).
 
 ## Les activités
 

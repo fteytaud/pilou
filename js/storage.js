@@ -31,6 +31,28 @@ export function saveSoon() {
   if (!timer) timer = setTimeout(save, 1000);
 }
 
+/** Le contenu d'un fichier de sauvegarde (profils, progrès, autocollants). */
+export function exportData() {
+  return JSON.stringify({ app: 'pilou', savedAt: new Date().toISOString(), data: getState() }, null, 1);
+}
+
+/**
+ * Remplace les données de l'appareil par celles d'un fichier de sauvegarde.
+ * Le choix de la voix reste celui de l'appareil (les voix ne sont pas les mêmes partout).
+ * Renvoie les profils restaurés ; lève une erreur si le fichier n'est pas une sauvegarde Pilou.
+ */
+export function importData(text) {
+  let file;
+  try { file = JSON.parse(text); } catch { throw new Error('Ce fichier n’est pas une sauvegarde Pilou.'); }
+  const data = file?.app === 'pilou' ? file.data : null;
+  if (!data || !Array.isArray(data.profiles)) throw new Error('Ce fichier n’est pas une sauvegarde Pilou.');
+  const current = getState();
+  state = { ...data, settings: current.settings, spoken: { ...data.spoken, ...current.spoken } };
+  save();
+  load();
+  return state.profiles;
+}
+
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 export function addProfile(data) {

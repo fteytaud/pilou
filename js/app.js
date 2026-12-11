@@ -1,4 +1,4 @@
-import { getState, save, addProfile, removeProfile, activityState, limitReached } from './storage.js';
+import { getState, save, addProfile, removeProfile, activityState, limitReached, exportData, importData, todayKey } from './storage.js';
 import { initSpeech, say, sayAll, stop, listFrenchVoices, setVoice, onVoicesChanged, hasRecording, recordingSource, setLocalRecording, localRecordingURL, slug } from './speech.js';
 import { canRecord, startRecording, cleanUp, saveRecording, deleteRecording } from './recorder.js';
 import { sfx } from './sound.js';
@@ -143,11 +143,57 @@ function parent({ firstRun = false } = {}) {
       el('button', { class: 'btn', onClick: () => profileForm(p) }, 'Modifier'))),
     el('button', { class: 'btn primary', onClick: () => profileForm(null) }, '+ Ajouter un enfant'),
 
+    el('h3', {}, 'Sauvegarde'),
+    backupSection(),
+
     el('h3', {}, 'Voix'),
     voiceSection(),
 
     el('h3', {}, 'Enregistrer ma voix'),
     recordingsSection()));
+}
+
+function backupSection() {
+  const status = el('p', { class: 'note', hidden: true });
+  const show = msg => { status.textContent = msg; status.hidden = false; };
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([exportData()], { type: 'application/json' }));
+    const a = el('a', { href: url, download: `pilou-progres-${todayKey()}.json` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    show('Fichier enregistré dans les téléchargements.');
+  };
+
+  const input = el('input', {
+    type: 'file', accept: '.json,application/json', hidden: true,
+    onChange: async () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      if (!confirm('Remplacer les profils et les progrès de cet appareil par ceux du fichier ?')) return;
+      try {
+        const profiles = importData(await file.text());
+        parent();
+        // parent() reconstruit l'écran : on affiche le message dans la nouvelle section.
+        const note = root.querySelector('.backup .note');
+        if (note) { note.textContent = `Progrès restaurés : ${profiles.map(p => p.name).join(', ') || 'aucun profil'}.`; note.hidden = false; }
+      } catch (e) {
+        show(e.message);
+      }
+    },
+  });
+
+  return el('div', { class: 'backup' },
+    el('p', {}, 'Les progrès sont enregistrés automatiquement, mais seulement sur cet appareil. '
+      + 'Pour les retrouver sur un autre appareil, ou les mettre à l’abri, enregistre un fichier puis restaure-le ailleurs.'),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn', onClick: download }, '⬇ Sauvegarder les progrès'),
+      el('button', { class: 'btn', onClick: () => input.click() }, '⬆ Restaurer'),
+      input),
+    status);
 }
 
 function profileForm(p) {
