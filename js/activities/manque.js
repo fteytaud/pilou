@@ -39,24 +39,35 @@ const PIPS = {
   6: [[28, 22], [28, 50], [28, 78], [72, 22], [72, 50], [72, 78]],
 };
 
+// Le dé ne montre que les points qu'on a (pas de place vide à compter) : les points ajoutés
+// en touchant le dé sont orange, et la face se réorganise (3 points + 1 = la face du 4).
 function dieSVG(states) {
-  const dots = PIPS[states.length].map(([x, y], i) => {
-    const s = states[i];
-    return s === 'down'
-      ? `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="#b9b0cf" stroke-width="3" stroke-dasharray="4 3"/>`
-      : `<circle cx="${x}" cy="${y}" r="9" fill="${s === 'added' ? '#ef6c00' : '#3b2f5c'}"/>`;
-  }).join('');
+  const dots = PIPS[states.length].map(([x, y], i) =>
+    `<circle cx="${x}" cy="${y}" r="9" fill="${states[i] === 'added' ? '#ef6c00' : '#3b2f5c'}"/>`).join('');
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="18" fill="#fff" stroke="#3b2f5c" stroke-width="4"/>${dots}</svg>`;
 }
 
 /**
  * Objets à « compléter » (mains ou dé). Toucher un objet lève son prochain doigt plié
- * et dit combien on en a ajouté. Renvoie { node, fillAll } ; fillAll() montre la solution.
+ * (ou ajoute un point au dé) et dit combien on en a ajouté.
+ * Renvoie { node, fillAll } ; fillAll() montre la solution.
  */
-function completer(ctx, kind, groups, have) {
-  // groups : nombre d'éléments par objet (5 par main, ou le nombre de points du dé).
+function completer(ctx, kind, hands, have) {
   let left = have;
-  const states = groups.map(n => Array.from({ length: n }, () => (left-- > 0 ? 'up' : 'down')));
+  const states = kind === 'die'
+    ? [Array(have).fill('up')]
+    : Array.from({ length: hands }, () => Array.from({ length: 5 }, () => (left-- > 0 ? 'up' : 'down')));
+  // Ajoute un doigt (dans l'ordre : d'abord la première main) ou un point ; renvoie l'objet touché.
+  const addOne = () => {
+    if (kind === 'die') {
+      if (states[0].length >= 6) return null;
+      states[0].push('added');
+      return states[0];
+    }
+    const st = states.find(s => s.includes('down'));
+    if (st) st[st.indexOf('down')] = 'added';
+    return st;
+  };
   let added = 0;
   const draw = kind === 'die' ? dieSVG : handSVG;
   const nodes = states.map((st, gi) => {
@@ -64,10 +75,9 @@ function completer(ctx, kind, groups, have) {
       class: `completer ${kind}${kind === 'hand' && gi === 0 && states.length === 2 ? ' left' : ''}`,
       'aria-label': kind === 'die' ? 'Le dé' : 'La main',
       onClick: () => {
-        // On remplit dans l'ordre : d'abord la première main.
-        const target = states.find(s => s.includes('down'));
-        if (!target || ctx.locked) return;
-        target[target.indexOf('down')] = 'added';
+        if (ctx.locked) return;
+        const target = addOne();
+        if (!target) return;
         added++;
         render();
         animate(nodes[states.indexOf(target)], 'boing');
@@ -82,9 +92,8 @@ function completer(ctx, kind, groups, have) {
   return {
     node: el('div', { class: 'completers' }, nodes),
     fillAll(upTo) {
-      // Lève les doigts manquants jusqu'au total voulu.
-      let need = upTo - have - added;
-      for (const st of states) for (let i = 0; i < st.length && need > 0; i++) if (st[i] === 'down') { st[i] = 'added'; need--; }
+      // Complète jusqu'au total voulu (sans rien enlever si l'enfant en a ajouté trop).
+      for (let need = upTo - have - added; need > 0 && addOne(); need--);
       render();
     },
   };
@@ -107,38 +116,42 @@ export default {
 
   play(ctx) {
     const lvl = ctx.level;
-    // Niveau 1 : une main (5). 2 : un dé (3 à 6). 3 : deux mains (10). 4 : deux mains, total de 6 à 9.
-    const kind = lvl === 2 ? 'die' : 'hand';
-    const total = lvl === 1 ? 5 : lvl === 2 ? randInt(3, 6) : lvl === 3 ? 10 : randInt(6, 9);
+    // Niveau 1 : une main (total de 2 à 5). 2 : un dé (3 à 6). 3 : deux mains (6 à 10).
+    // 4 : sans image, « 4 + ? = 7 ».
+    const kind = lvl === 2 ? 'die' : lvl === 4 ? 'written' : 'hand';
+    const total = lvl === 1 ? randInt(2, 5) : lvl === 2 ? randInt(3, 6) : randInt(6, 10);
     const have = randInt(1, total - 1);
     const N = total - have;
-    const groups = kind === 'die' ? [total] : lvl === 1 ? [5] : [5, 5];
-    const unit = kind === 'die' ? 'points' : 'doigts';
+    const unit = kind === 'die' ? 'points' : kind === 'hand' ? 'doigts' : '';
 
     const q = kind === 'die'
       ? `Je veux ${total} points sur le dé. J'en ai ${have}. Combien en manque-t-il ?`
-      : `Je veux ${total} doigts. J'en ai ${have}. Combien m'en faut-il encore ?`;
+      : kind === 'hand'
+        ? `Je veux ${total} doigts. J'en ai ${have}. Combien m'en faut-il encore ?`
+        : `Je veux ${total}. J'en ai ${have}. Combien en manque-t-il ?`;
 
-    const box = completer(ctx, kind, groups, have);
+    const box = kind === 'written' ? null : completer(ctx, kind, lvl === 1 ? 1 : 2, have);
     ctx.stage.append(
       el('div', { class: 'want' }, el('span', {}, '🎯'), el('b', {}, String(total))),
-      box.node);
+      box ? box.node : el('div', { class: 'equation' }, `${have} + ? = ${total}`));
     ctx.setReplay(() => ctx.say(q));
     ctx.say(q);
     return ctx.choice({
-      items: options(N, Math.min(total, 9)),
+      items: options(N, Math.min(Math.max(total, 3), 9)),
       cardClass: 'num',
       render: x => String(x),
       isCorrect: x => x === N,
       onGood: async () => {
         ctx.locked = true;
-        box.fillAll(total);
-        await ctx.praise(`${have} et encore ${N}, ça fait ${total} ${unit} !`);
+        box?.fillAll(total);
+        await ctx.praise(`${have} et encore ${N}, ça fait ${total}${unit && ' ' + unit} !`);
         ctx.locked = false;
       },
-      onWrong: () => ctx.retry(kind === 'die'
-        ? 'Essaie encore ! Touche le dé pour ajouter les points qui manquent.'
-        : 'Essaie encore ! Touche la main pour lever les doigts qui manquent.'),
+      onWrong: () => ctx.retry({
+        die: 'Essaie encore ! Touche le dé pour ajouter des points, jusqu’à en avoir ' + total + '.',
+        hand: 'Essaie encore ! Touche la main pour lever des doigts, jusqu’à en avoir ' + total + '.',
+        written: `Essaie encore ! Pars de ${have} et compte sur tes doigts jusqu’à ${total}.`,
+      }[kind]),
     });
   },
 };

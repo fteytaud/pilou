@@ -271,7 +271,7 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 .group { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: min(40vw, 300px);
   background: rgba(255, 255, 255, .65); border-radius: 22px; padding: 10px; font-size: clamp(28px, 6vmin, 52px); }
 .op { font-size: clamp(40px, 9vmin, 72px); font-weight: 900; color: var(--accent); }
-.equation { font-size: clamp(56px, 14vmin, 120px); font-weight: 900; background: var(--card); border-radius: var(--radius); padding: 6px 36px; box-shadow: var(--shadow); }
+.equation { white-space: nowrap; font-size: clamp(56px, 14vmin, 120px); font-weight: 900; background: var(--card); border-radius: var(--radius); padding: 6px 36px; box-shadow: var(--shadow); }
 .tenframe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: var(--card); padding: 12px; border-radius: 22px; box-shadow: var(--shadow);
   width: min(90vw, 460px); }
 .tenframe span { aspect-ratio: 1; border-radius: 50%; border: 4px dashed rgba(59, 47, 92, .25); }

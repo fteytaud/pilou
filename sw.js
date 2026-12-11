@@ -1,6 +1,6 @@
 // Hors ligne : on sert le réseau en priorité (pour avoir les mises à jour),
 // et le cache quand il n'y a pas de connexion.
-const CACHE = 'pilou-v6';
+const CACHE = 'pilou-v7';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'css/style.css', 'audio/manifest.json',
   'js/app.js', 'js/data.js', 'js/recorder.js', 'fonts/PlaywriteFRTrad.ttf', 'js/runner.js', 'js/sound.js', 'js/speech.js', 'js/storage.js', 'js/ui.js',

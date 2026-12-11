@@ -47,7 +47,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
 | 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 |
 | 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 |
-| ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main → dé → deux mains (10) → deux mains (6 à 9) |
+| ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main (2 à 5) → dé (3 à 6) → deux mains (6 à 10) → sans image (4 + ? = 7) |
 | ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
