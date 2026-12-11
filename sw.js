@@ -1,13 +1,13 @@
 // Hors ligne : on sert le réseau en priorité (pour avoir les mises à jour),
 // et le cache quand il n'y a pas de connexion.
-const CACHE = 'pilou-v5';
+const CACHE = 'pilou-v6';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'css/style.css', 'audio/manifest.json',
   'js/app.js', 'js/data.js', 'js/recorder.js', 'fonts/PlaywriteFRTrad.ttf', 'js/runner.js', 'js/sound.js', 'js/speech.js', 'js/storage.js', 'js/ui.js',
   'js/activities/additions.js', 'js/activities/comptine.js', 'js/activities/compter.js', 'js/activities/couleurs.js', 'js/activities/formes.js',
   'js/activities/grand-petit.js', 'js/activities/imagier.js', 'js/activities/index.js', 'js/activities/lettres.js',
   'js/activities/lire.js', 'js/activities/manque.js', 'js/activities/memory.js', 'js/activities/nombres.js', 'js/activities/ombres.js',
-  'js/activities/ouest.js', 'js/activities/petits-nombres.js', 'js/activities/rimes.js', 'js/activities/son-initial.js',
+  'js/activities/ouest.js', 'js/activities/parcours.js', 'js/activities/petits-nombres.js', 'js/activities/rimes.js', 'js/activities/son-initial.js',
   'js/activities/sound-match.js', 'js/activities/suites.js', 'js/activities/syllabes.js', 'js/activities/tracer.js',
 ];
 

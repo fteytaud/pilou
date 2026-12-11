@@ -52,6 +52,9 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
 
+**🚀 Le parcours** (bouton en haut de la carte) : 4 jeux tirés au hasard parmi ceux de la classe de l'enfant, 2 questions chacun,
+en alternant langage et maths (sans l'imagier ni le memory). Chaque jeu garde et fait évoluer son propre niveau.
+
 **Séance** : 5 questions (moins pour l'imagier et le memory), puis un autocollant pour l'album.
 **Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.

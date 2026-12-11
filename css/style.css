@@ -132,6 +132,16 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
   text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
 }
 .island:nth-child(even) { margin-top: 26px; }
+.parcours-btn {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  width: min(100% - 8px, 1000px); margin: 4px auto 18px; padding: 14px 24px;
+  background: linear-gradient(135deg, #7e57c2, #ec407a); color: #fff; border-radius: 40px;
+  box-shadow: 0 9px 0 rgba(0, 0, 0, .18), 0 14px 28px rgba(0, 0, 0, .12); text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+  text-align: left; animation: float 3s ease-in-out infinite;
+}
+.parcours-btn b { display: block; font-size: clamp(26px, 5vmin, 40px); font-weight: 900; }
+.parcours-btn small { font-size: clamp(16px, 2.8vmin, 22px); font-weight: 700; opacity: .9; }
+.parcours-btn:active { transform: scale(.97); }
 .island:active { filter: brightness(1.08); transform: scale(.97); }
 .island-emoji { font-size: clamp(56px, 11vmin, 84px); line-height: 1.1; }
 .island-title { font-size: clamp(20px, 3.2vmin, 26px); font-weight: 800; }
@@ -239,6 +249,8 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
   padding: 20px 36px; font-size: clamp(26px, 6vmin, 48px); font-weight: 900;
   box-shadow: 0 8px 0 rgba(0, 0, 0, .18); animation: spinin .6s cubic-bezier(.2, 1.6, .4, 1); z-index: 5;
 }
+.levelup.step { background: var(--card); outline: 6px solid var(--accent); display: flex; align-items: center; gap: 12px; }
+.levelup.step span { font-size: 1.5em; }
 .levelup-note { background: var(--gold); border-radius: 999px; padding: 8px 20px; font-weight: 800; }
 
 /* Formes, ombres, tailles, quantités */

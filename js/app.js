@@ -4,6 +4,7 @@ import { canRecord, startRecording, cleanUp, saveRecording, deleteRecording } fr
 import { sfx } from './sound.js';
 import { el, pick, randInt, confetti, animate } from './ui.js';
 import { ACTIVITIES } from './activities/index.js';
+import parcours from './activities/parcours.js';
 import { runSession, PRAISE, RETRY } from './runner.js';
 import { STICKERS, AVATARS, GRADES, DEFAULT_DAILY_LIMIT } from './data.js';
 
@@ -54,7 +55,12 @@ function map(p) {
           el('div', { class: 'tired-owl' }, '😴'),
           el('p', {}, 'Pilou est fatigué… On rejoue demain !'),
           el('button', { class: 'btn-big', onClick: () => album(p) }, '📒 Mon album'))
-      : el('div', { class: 'islands' }, activitiesFor(p).map(a => island(p, a))));
+      : [
+          el('button', { class: 'parcours-btn', onClick: () => { sfx.tap(); play(p, parcours); } },
+            el('span', { class: 'island-emoji' }, parcours.emoji),
+            el('span', {}, el('b', {}, parcours.title), el('small', {}, 'Plusieurs jeux à la suite'))),
+          el('div', { class: 'islands' }, activitiesFor(p).map(a => island(p, a))),
+        ]);
   if (tired) say('Pilou est fatigué. On rejoue demain !');
 }
 

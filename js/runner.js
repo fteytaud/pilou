@@ -36,9 +36,24 @@ async function levelUpBanner(stage) {
   banner.remove();
 }
 
+/** Annonce le jeu suivant pendant un parcours. */
+async function stepBanner(stage, game) {
+  const banner = el('div', { class: 'levelup step' }, el('span', {}, game.emoji), ' ', game.title);
+  stage.replaceChildren(banner);
+  sfx.flip();
+  await say(game.title);
+  await sleep(400);
+  banner.remove();
+}
+
+/**
+ * Une séance. Si l'activité a un `plan(profile)` (le parcours), chaque question vient
+ * du jeu indiqué, avec le niveau propre à ce jeu.
+ */
 export function runSession({ activity, profile, root, onDone, onExit }) {
   const st = activityState(profile, activity);
-  const total = activity.questions ?? 5;
+  const steps = activity.plan?.(profile);
+  const total = steps?.length ?? activity.questions ?? 5;
   let alive = true;
   let replay = null;
 
@@ -46,13 +61,14 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
   const stage = el('div', { class: 'stage' });
   const exit = () => { alive = false; stop(); onExit(); };
 
-  root.replaceChildren(el('div', { class: 'screen activity', style: { '--accent': activity.color } },
+  const screenEl = el('div', { class: 'screen activity', style: { '--accent': activity.color } },
     el('header', { class: 'topbar' },
       el('button', { class: 'btn-round', 'aria-label': 'Quitter', onClick: exit }, '✖'),
       el('div', { class: 'stars' }, stars),
       el('button', { class: 'mascot', 'aria-label': 'Réécouter', onClick: () => replay?.() },
         '🦉', el('span', { class: 'badge' }, '🔊'))),
-    stage));
+    stage);
+  root.replaceChildren(screenEl);
 
   const ctx = {
     stage,
@@ -80,14 +96,23 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
     await sleep(300);
     for (let i = 0; i < total; i++) {
       if (!alive) return;
-      ctx.level = st.level;
+      const game = steps?.[i] ?? activity;
+      const gst = activityState(profile, game);
+      if (steps && game !== steps[i - 1]) {
+        screenEl.style.setProperty('--accent', game.color);
+        delete stage.dataset.q; // chaque jeu repart de sa première question
+        await stepBanner(stage, game);
+        if (!alive) return;
+      }
+      ctx.level = gst.level;
       stage.replaceChildren();
       replay = null;
-      const res = await activity.play(ctx);
+      const res = await game.play(ctx);
       if (!alive) return;
       stars[i].classList.add(res.firstTry ? 'gold' : 'silver');
       animate(stars[i], 'pop');
-      const change = adapt(st, res.firstTry, activity);
+      const change = adapt(gst, res.firstTry, game);
+      if (steps && steps[i + 1] !== game) gst.sessions++;
       save();
       await sleep(500);
       if (change === 'up') {
