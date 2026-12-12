@@ -322,4 +322,51 @@ export const RHYMES = [
   { son: 'eille', words: [['abeille', '🐝'], ['oreille', '👂'], ['bouteille', '🍾'], ['soleil', '☀️']] },
 ].map(g => ({ son: g.son, words: g.words.map(([w, e]) => ({ w, e })) }));
 
+// Mots qui partagent une SYLLABE entière, au début ou à la fin.
+// say : la syllabe telle que la voix doit la dire ; k : son proche (deux groupes de même k ne sont pas mélangés).
+const syllableGroups = list => list.map(([say, k, words]) => ({ say, k, words: words.map(([w, e]) => ({ w, e })) }));
+
+export const FIRST_SYLLABLES = syllableGroups([
+  ['mot', 'm', [['moto', '🏍️'], ['mobilier', '🪑'], ['monocle', '🧐']]],
+  ['ma', 'm', [['magicien', '🧙'], ['mamie', '👵'], ['manège', '🎠'], ['marron', '🌰']]],
+  ['bas', 'b', [['bateau', '⛵'], ['ballon', '🎈'], ['banane', '🍌'], ['balai', '🧹'], ['baleine', '🐳'], ['baguette', '🥖']]],
+  ['bou', 'b', [['bougie', '🕯️'], ['bouteille', '🍾'], ['bouquet', '💐'], ['boussole', '🧭'], ['bouclier', '🛡️']]],
+  ['chat', 'ch', [['chapeau', '🎩'], ['château', '🏰'], ['chameau', '🐫'], ['chapiteau', '🎪']]],
+  ['chaud', 'ch', [['chaussette', '🧦'], ['chaussure', '👟'], ['chocolat', '🍫']]],
+  ['pas', 'p', [['papillon', '🦋'], ['parapluie', '☂️'], ['parachute', '🪂'], ['panier', '🧺'], ['papier', '📄'], ['paquet', '📦']]],
+  ['pou', 'p', [['poussin', '🐥'], ['poubelle', '🗑️'], ['poupée', '🪆'], ['poulet', '🍗']]],
+  ['pan', 'p', [['panda', '🐼'], ['pantalon', '👖'], ['pansement', '🩹'], ['panthère', '🐆']]],
+  ['cas', 'k', [['canard', '🦆'], ['cadeau', '🎁'], ['café', '☕'], ['camion', '🚚'], ['canapé', '🛋️'], ['carotte', '🥕'], ['caméra', '🎥'], ['cabane', '🛖']]],
+  ['cou', 'k', [['couteau', '🔪'], ['couronne', '👑'], ['couverts', '🍴']]],
+  ['sa', 's', [['salade', '🥗'], ['sapin', '🎄'], ['savon', '🧼'], ['sablier', '⏳']]],
+  ['sou', 's', [['souris', '🐭'], ['soucoupe', '🛸'], ['sourire', '😀']]],
+  ['tôt', 't', [['tomate', '🍅'], ['tonneau', '🛢️'], ['taureau', '🐂']]],
+  ['thé', 't', [['téléphone', '📱'], ['télévision', '📺'], ['télescope', '🔭']]],
+  ['rot', 'r', [['robot', '🤖'], ['robinet', '🚰'], ['rocher', '🪨']]],
+  ['é', 'é', [['éléphant', '🐘'], ['étoile', '⭐'], ['écureuil', '🐿️'], ['épée', '🗡️'], ['école', '🏫'], ['échelle', '🪜'], ['hérisson', '🦔']]],
+  ['a', 'a', [['ananas', '🍍'], ['avion', '✈️'], ['avocat', '🥑'], ['abeille', '🐝']]],
+]);
+
+export const LAST_SYLLABLES = syllableGroups([
+  ['tôt', 'o', [['bateau', '⛵'], ['manteau', '🧥'], ['gâteau', '🎂'], ['couteau', '🔪'], ['château', '🏰'], ['moto', '🏍️'], ['marteau', '🔨'], ['chapiteau', '🎪']]],
+  ['nos', 'o', [['piano', '🎹'], ['kimono', '👘'], ['panneau', '🪧'], ['anneau', '💍'], ['tonneau', '🛢️']]],
+  ['pot', 'o', [['chapeau', '🎩'], ['drapeau', '🚩'], ['crapaud', '🐸']]],
+  ['lot', 'o', [['vélo', '🚲'], ['stylo', '🖊️'], ['rouleau', '🧻']]],
+  ['son', 'on', [['poisson', '🐟'], ['hérisson', '🦔'], ['glaçon', '🧊'], ['garçon', '👦'], ['boisson', '🥤']]],
+  ['thon', 'on', [['mouton', '🐑'], ['bouton', '🔘'], ['carton', '📦']]],
+  ['long', 'on', [['ballon', '🎈'], ['pantalon', '👖'], ['melon', '🍈'], ['violon', '🎻']]],
+  ['gnon', 'on', [['champignon', '🍄'], ['oignon', '🧅']]],
+  ['pain', 'in', [['lapin', '🐰'], ['sapin', '🎄'], ['copains', '👫']]],
+  ['sein', 'in', [['poussin', '🐥'], ['médecin', '🧑‍⚕️'], ['dessin', '🖍️']]],
+  ['quête', 'ette', [['raquette', '🏸'], ['casquette', '🧢'], ['étiquette', '🏷️']]],
+  ['cette', 'ette', [['chaussette', '🧦'], ['sucette', '🍭'], ['cassette', '📼']]],
+  ['lait', 'é', [['balai', '🧹'], ['poulet', '🍗'], ['chalet', '🛖']]],
+  ['pé', 'é', [['canapé', '🛋️'], ['épée', '🗡️'], ['poupée', '🪆']]],
+  ['fée', 'é', [['café', '☕'], ['trophée', '🏆']]],
+  ['nard', 'ar', [['canard', '🦆'], ['renard', '🦊'], ['épinard', '🥬']]],
+  ['teur', 'eur', [['ordinateur', '💻'], ['tracteur', '🚜'], ['facteur', '📮']]],
+  ['mie', 'i', [['fourmi', '🐜'], ['mamie', '👵']]],
+  ['ma', 'a', [['lama', '🦙'], ['cinéma', '🎬']]],
+]);
+
 export const PATTERN_ITEMS = ['🔴', '🔵', '🟡', '🟢', '🟣', '🟠', '⭐', '❤️', '🌙', '🍎', '🍌', '🐱', '🐶', '🌸', '🚗', '🐟', '⚽', '🦋'];

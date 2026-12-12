@@ -41,6 +41,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 👏 Les syllabes | MS, GS, CP | taper les syllabes d'un mot | mots de 2 → 3 → 4 syllabes |
 | 👂 Le premier son | GS, CP | son d'attaque | 2 → 3 → 4 images |
 | 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 images |
+| 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images |
 | 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |

@@ -8,6 +8,7 @@ import petitsNombres from './petits-nombres.js';
 import syllabes from './syllabes.js';
 import sonInitial from './son-initial.js';
 import rimes from './rimes.js';
+import motsJumeaux from './mots-jumeaux.js';
 import lettres from './lettres.js';
 import tracer from './tracer.js';
 import lire from './lire.js';
@@ -23,7 +24,7 @@ import memory from './memory.js';
 // L'ordre est celui de la carte : d'abord le langage, puis les maths, puis les jeux.
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
-  syllabes, sonInitial, rimes, lettres, tracer, lire,
+  syllabes, sonInitial, rimes, motsJumeaux, lettres, tracer, lire,
   compter, comptine, nombres, manque, additions, suites,
   memory,
 ];

@@ -1,17 +1,20 @@
 // Jeu générique « quelle image a le même son que le modèle ? » (son initial, rimes…).
+// `round(level)` (facultatif) choisit les groupes, les phrases et le nombre d'images `n` de chaque question.
+// Deux groupes de même clé `k` se ressemblent trop (bateau / vélo) : on ne les propose jamais ensemble.
 import { el, sample, shuffle, pick, sleep } from '../ui.js';
 
-export function soundMatch({ groups, question, good, wrong, ...meta }) {
+export function soundMatch({ round, groups: allGroups, question: q, good: g, wrong: w, ...meta }) {
   return {
     maxLevel: 3,
     questions: 5,
     ...meta,
 
     play(ctx) {
-      const n = [2, 3, 4][ctx.level - 1];
+      const { groups, question, good, wrong, n } = round?.(ctx.level)
+        ?? { groups: allGroups, question: q, good: g, wrong: w, n: [2, 3, 4][ctx.level - 1] };
       const group = pick(groups);
       const [model, answer] = sample(group.words, 2);
-      const others = sample(groups.filter(g => g !== group), n - 1).map(g => pick(g.words));
+      const others = sample(groups.filter(o => o !== group && (!o.k || o.k !== group.k)), n - 1).map(g => pick(g.words));
       const items = shuffle([answer, ...others]);
       let buttons = [];
       let asking = 0; // toute réponse de l'enfant interrompt l'énumération des images
@@ -41,8 +44,8 @@ export function soundMatch({ groups, question, good, wrong, ...meta }) {
         render: x => x.e,
         isCorrect: x => x === answer,
         onReady: b => { buttons = b; ask(); },
-        onGood: () => { asking++; return ctx.praise(good(model, answer)); },
-        onWrong: x => { asking++; return ctx.retry(wrong(model, x)); },
+        onGood: () => { asking++; return ctx.praise(good(model, answer, group)); },
+        onWrong: x => { asking++; return ctx.retry(wrong(model, x, group)); },
       });
     },
   };
