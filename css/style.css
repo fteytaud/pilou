@@ -287,6 +287,22 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 .completer svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .12)); }
 .completer.left svg { transform: scaleX(-1); }
 
+/* Dix et… */
+.teen-top { display: grid; place-items: center; min-height: clamp(90px, 22vmin, 190px); }
+.teen { display: flex; gap: clamp(10px, 3vmin, 28px); }
+.teen-part { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.teen-frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: clamp(130px, 34vmin, 240px);
+  background: var(--card); padding: 8px; border-radius: 16px; box-shadow: var(--shadow); }
+.teen-frame span { aspect-ratio: 1; border-radius: 50%; }
+.teen-frame.ten .on { background: #1e88e5; }
+.teen-frame.unit .on { background: #e53935; }
+.teen-part b { font-size: clamp(36px, 9vmin, 68px); line-height: 1; font-weight: 900; }
+.teen-num { background: var(--card); border-radius: var(--radius); padding: 4px 30px; box-shadow: var(--shadow);
+  font-size: clamp(72px, 18vmin, 150px); line-height: 1.1; animation: pop .4s; }
+.teen-num b { font-weight: 900; }
+b.ten { color: #1e88e5; }
+b.unit { color: #e53935; }
+
 /* La comptine */
 .sequence.numbers .n { font-weight: 900; min-width: 1.3em; text-align: center; border-radius: 16px; transition: background .2s, transform .2s; }
 .sequence.numbers .n.lit { background: var(--gold); transform: scale(1.15); }

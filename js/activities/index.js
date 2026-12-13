@@ -15,6 +15,7 @@ import lire from './lire.js';
 import compter from './compter.js';
 import nombres from './nombres.js';
 import comptine from './comptine.js';
+import dixEt from './dix-et.js';
 import manque from './manque.js';
 import additions from './additions.js';
 import suites from './suites.js';
@@ -25,6 +26,6 @@ import memory from './memory.js';
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
   syllabes, sonInitial, rimes, motsJumeaux, lettres, tracer, lire,
-  compter, comptine, nombres, manque, additions, suites,
+  compter, comptine, nombres, dixEt, manque, additions, suites,
   memory,
 ];

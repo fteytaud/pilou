@@ -8,7 +8,7 @@ const PER_STEP = 2; // questions par jeu
 
 // Jeux qui ne se découpent pas en questions courtes.
 const EXCLUDED = new Set(['imagier', 'memory']);
-const MATHS = new Set(['petits-nombres', 'compter', 'comptine', 'nombres', 'manque', 'additions', 'suites', 'formes', 'grand-petit']);
+const MATHS = new Set(['petits-nombres', 'compter', 'comptine', 'nombres', 'dix-et', 'manque', 'additions', 'suites', 'formes', 'grand-petit']);
 
 export default {
   id: 'parcours',
