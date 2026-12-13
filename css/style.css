@@ -149,6 +149,19 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 .lvl i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
 .lvl i.on { background: #fff; }
 
+/* Tablette couchée : tous les thèmes sur une ligne. */
+@media (min-width: 900px) {
+  .themes { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .themes .island { text-align: center; }
+}
+/* Téléphone debout : deux jeux par ligne. */
+@media (max-width: 480px) {
+  .islands { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .island { min-width: 0; padding: 14px 8px; border-radius: 32px 32px 38px 38px; text-align: center; }
+}
+.theme-games { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; font-size: clamp(18px, 3vmin, 24px); line-height: 1.2; background: rgba(255, 255, 255, .25); border-radius: 16px; padding: 4px 12px; text-shadow: none; }
+.theme-title { margin: 4px auto 14px; padding: 8px 26px; background: var(--c); color: #fff; border-radius: 30px; font-size: clamp(22px, 4.4vmin, 36px); text-align: center; }
+
 .tired { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
 .tired-owl { font-size: 120px; }
 .tired p { font-size: 30px; font-weight: 800; margin: 0; }

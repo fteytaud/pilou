@@ -3,7 +3,7 @@ import { initSpeech, say, sayAll, stop, listFrenchVoices, setVoice, onVoicesChan
 import { canRecord, startRecording, cleanUp, saveRecording, deleteRecording } from './recorder.js';
 import { sfx } from './sound.js';
 import { el, pick, randInt, confetti, animate } from './ui.js';
-import { ACTIVITIES } from './activities/index.js';
+import { ACTIVITIES, THEMES, themeOf } from './activities/index.js';
 import parcours from './activities/parcours.js';
 import { runSession, PRAISE, RETRY } from './runner.js';
 import { STICKERS, AVATARS, GRADES, DEFAULT_DAILY_LIMIT, LETTER_SOUNDS } from './data.js';
@@ -45,43 +45,73 @@ function home() {
 }
 
 /* ---------- La carte des activités ---------- */
+const FLAT_MAP_MAX = 9; // au-delà, la carte montre des thèmes au lieu de tous les jeux
+
+const mapBar = (p, onBack, here) => topbar(onBack, [el('span', { class: 'avatar sm' }, p.avatar), p.name],
+  el('button', { class: 'btn-pill', onClick: () => album(p, here) }, '📒 ', String(p.stickers.length)));
+
 function map(p) {
   const tired = limitReached(p);
+  const games = activitiesFor(p);
+  const here = () => map(p);
   screen('map',
-    topbar(home, [el('span', { class: 'avatar sm' }, p.avatar), p.name],
-      el('button', { class: 'btn-pill', onClick: () => album(p) }, '📒 ', String(p.stickers.length))),
+    mapBar(p, home, here),
     tired
       ? el('div', { class: 'tired' },
           el('div', { class: 'tired-owl' }, '😴'),
           el('p', {}, 'Pilou est fatigué… On rejoue demain !'),
           el('button', { class: 'btn-big', onClick: () => album(p) }, '📒 Mon album'))
       : [
-          el('button', { class: 'parcours-btn', onClick: () => { sfx.tap(); play(p, parcours); } },
+          el('button', { class: 'parcours-btn', onClick: () => { sfx.tap(); play(p, parcours, here); } },
             el('span', { class: 'island-emoji' }, parcours.emoji),
             el('span', {}, el('b', {}, parcours.title), el('small', {}, 'Plusieurs jeux à la suite'))),
-          el('div', { class: 'islands' }, activitiesFor(p).map(a => island(p, a))),
+          el('div', { class: `islands${games.length > FLAT_MAP_MAX ? ' themes' : ''}` }, games.length <= FLAT_MAP_MAX
+            ? games.map(a => island(p, a, here))
+            : THEMES.map(t => themeIsland(p, t, games.filter(a => themeOf(a) === t)))),
         ]);
   if (tired) say('Pilou est fatigué. On rejoue demain !');
 }
 
-function island(p, a) {
+function themeIsland(p, t, games) {
+  return games.length > 0 && el('button', {
+    class: 'island',
+    style: { '--c': t.color },
+    onClick: () => { sfx.tap(); say(t.title); theme(p, t, games); },
+  },
+  el('span', { class: 'island-emoji' }, t.emoji),
+  el('span', { class: 'island-title' }, t.title),
+  el('span', { class: 'theme-games', 'aria-hidden': 'true' }, games.map(a => el('span', {}, a.emoji))));
+}
+
+/** Les jeux d'un thème. On y revient après chaque partie. */
+function theme(p, t, games) {
+  if (limitReached(p)) return map(p);
+  const here = () => theme(p, t, games);
+  screen('map',
+    mapBar(p, () => map(p), here),
+    el('h2', { class: 'theme-title', style: { '--c': t.color } }, `${t.emoji} ${t.title}`),
+    el('div', { class: 'islands' }, games.map(a => island(p, a, here))));
+}
+
+function island(p, a, back) {
   const lvl = activityState(p, a).level;
   return el('button', {
     class: 'island',
     style: { '--c': a.color },
-    onClick: () => { sfx.tap(); play(p, a); },
+    onClick: () => { sfx.tap(); play(p, a, back); },
   },
   el('span', { class: 'island-emoji' }, a.emoji),
   el('span', { class: 'island-title' }, a.title),
   el('span', { class: 'lvl', title: `Niveau ${lvl}` }, Array.from({ length: a.maxLevel }, (_, i) => el('i', { class: i < lvl ? 'on' : '' }))));
 }
 
-function play(p, a) {
-  runSession({ activity: a, profile: p, root, onExit: () => map(p), onDone: ({ leveledUp }) => reward(p, a, leveledUp) });
+/** `back` : l'écran (carte ou thème) d'où l'on vient. */
+function play(p, a, back) {
+  runSession({ activity: a, profile: p, root, onExit: back, onDone: ({ leveledUp }) => reward(p, a, back, leveledUp) });
 }
 
 /* ---------- Récompense ---------- */
-function reward(p, a, leveledUp = false) {
+function reward(p, a, back, leveledUp = false) {
   const owned = new Set(p.stickers);
   const fresh = STICKERS.filter(s => !owned.has(s));
   const sticker = pick(fresh.length ? fresh : STICKERS);
@@ -93,18 +123,18 @@ function reward(p, a, leveledUp = false) {
     el('p', {}, fresh.length ? 'Un nouvel autocollant pour ton album !' : 'Ton album est complet, champion !'),
     leveledUp && el('p', { class: 'levelup-note' }, '⬆️ Niveau supérieur ! La prochaine fois, ce sera plus difficile.'),
     el('div', { class: 'row' },
-      el('button', { class: 'btn-big', onClick: () => (limitReached(p) ? map(p) : play(p, a)) }, '🔁 Encore'),
-      el('button', { class: 'btn-big alt', onClick: () => map(p) }, '🗺️ La carte')));
+      el('button', { class: 'btn-big', onClick: () => (limitReached(p) ? map(p) : play(p, a, back)) }, '🔁 Encore'),
+      el('button', { class: 'btn-big alt', onClick: back }, '🗺️ La carte')));
   sfx.win();
   confetti(40);
   sayAll([`Bravo ${p.name} ! Tu as gagné un autocollant !`, leveledUp && 'Et tu passes au niveau supérieur !']);
 }
 
 /* ---------- Album d'autocollants ---------- */
-function album(p) {
+function album(p, back = () => map(p)) {
   const owned = new Set(p.stickers);
   screen('album',
-    topbar(() => map(p), ['📒 ', `${owned.size} / ${STICKERS.length}`]),
+    topbar(back, ['📒 ', `${owned.size} / ${STICKERS.length}`]),
     el('div', { class: 'album-grid' }, STICKERS.map(s => (owned.has(s)
       ? el('button', { class: 'slot full', onClick: e => { sfx.tap(); animate(e.currentTarget, 'boing'); } }, s)
       : el('div', { class: 'slot' }, '?')))));

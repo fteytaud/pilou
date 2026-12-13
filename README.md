@@ -63,6 +63,9 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
 
+**🗺️ La carte** : jusqu'à 9 jeux (TPS, PS), ils sont tous affichés. Au-delà (MS, GS, CP), ils sont rangés par thème
+(`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.
+
 **🚀 Le parcours** (bouton en haut de la carte) : 4 jeux tirés au hasard parmi ceux de la classe de l'enfant, 2 questions chacun,
 en alternant langage et maths (sans l'imagier ni le memory). Chaque jeu garde et fait évoluer son propre niveau.
 
@@ -104,7 +107,7 @@ La cursive utilise la police **Playwrite FR Trad** (écriture scolaire français
 - `js/data.js` : les mots, images (emoji), couleurs, autocollants. Pour les syllabes, le champ `s` contient la
   prononciation de chaque syllabe pour la synthèse vocale (on écrit parfois un homophone : `['ba', 'tôt']` pour *bateau*).
 - `js/activities/` : une activité par fichier. Pour en créer une, copier une activité existante et l'ajouter
-  dans `js/activities/index.js` (et dans la liste `ASSETS` de `sw.js` pour le hors ligne).
+  dans `js/activities/index.js`, avec son thème (et dans la liste `ASSETS` de `sw.js` pour le hors ligne).
 
 ## Organisation du code
 
