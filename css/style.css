@@ -536,6 +536,38 @@ details.note summary { cursor: pointer; }
 .season-in small { font-size: clamp(17px, 4vmin, 30px); }
 .month { font-size: clamp(34px, 8vmin, 64px); font-weight: 900; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 28px; }
 
+/* Le chemin de Pilou */
+.way { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.5vmin, 22px); width: 100%; }
+.way-side { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2vmin, 16px); max-width: 100%; }
+.grid-board { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); width: min(84vw, 44dvh, 440px); aspect-ratio: 1; flex: none; background: var(--card); border: 4px solid var(--accent); border-radius: 18px; overflow: hidden; }
+.sq { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 1px solid rgba(59, 47, 92, .18); font-size: calc(min(84vw, 44dvh, 440px) / var(--n) * .58); line-height: 1; }
+.sq.path { background: #fff0b3; }
+.sq.wrong { background: #ffd9cf; }
+.sq-owl { position: absolute; display: grid; place-items: center; font-size: calc(min(84vw, 44dvh, 440px) / var(--n) * .66); line-height: 1; transition: left .35s, top .35s; pointer-events: none; }
+.sq-owl.shake, .track.shake, .key.shake { animation: shake .4s; }
+.arrow { display: block; width: 62%; }
+.arrow svg { display: block; width: 100%; }
+.keypad { display: grid; grid-template-columns: repeat(3, clamp(60px, 14vmin, 96px)); grid-auto-rows: clamp(54px, 12vmin, 84px); gap: 8px; }
+.key { display: grid; place-items: center; background: var(--card); color: var(--accent); border-radius: 20px; box-shadow: var(--shadow); }
+.key .arrow { width: 50%; }
+.key:active { transform: scale(.93); }
+.key.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
+.k-haut { grid-area: 1 / 2; } .k-gauche { grid-area: 2 / 1; } .k-bas { grid-area: 2 / 2; } .k-droite { grid-area: 2 / 3; }
+.key.go { grid-area: 1 / 3; background: var(--good); color: #fff; font-size: 32px; }
+.key.go:disabled { opacity: .35; }
+.track { display: flex; align-items: center; gap: 4px; min-height: 50px; min-width: min(84vw, 342px); padding: 4px 8px; background: rgba(255, 255, 255, .6); border-radius: 16px; }
+.track.fixed { justify-content: center; min-width: 0; padding: 6px 14px; }
+.chip { display: grid; place-items: center; width: 36px; height: 42px; background: var(--card); color: var(--accent); border-radius: 10px; box-shadow: 0 2px 0 rgba(59, 47, 92, .15); }
+.track.fixed .chip { width: clamp(48px, 11vmin, 76px); height: clamp(52px, 12vmin, 80px); }
+.chip.now { background: var(--gold); }
+.way-ear { font-size: clamp(44px, 11vmin, 80px); line-height: 1.1; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .way { flex-direction: row; justify-content: center; gap: 28px; }
+  .grid-board { width: calc(100dvh - 124px); }
+  .sq { font-size: calc((100dvh - 124px) / var(--n) * .58); }
+  .sq-owl { font-size: calc((100dvh - 124px) / var(--n) * .66); }
+}
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }

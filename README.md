@@ -59,6 +59,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🍬 Les petits problèmes | GS, CP | retirer, ajouter, partager, trouver combien sont partis | objets ≤ 5 → objets ≤ 10, l'enfant barre lui-même → partage équitable entre 2 ou 3 → sans les objets |
 | 🏁 La course | GS, CP | repérer un rang (premier, cinquième, dernier, avant-dernier), dans les deux sens | 5 animaux → jusqu'au 5e, sens variable → 8 animaux, avant-dernier → dire la place d'un animal |
 | 🔷 La chasse aux formes | GS, CP | reconnaître carré, rectangle, triangle et disque, même tournés | une forme parmi 4 → toutes les mêmes parmi 8 → parmi 12 avec losanges et ovales → devinettes (« j'ai 3 côtés ») |
+| 🧭 Le chemin de Pilou | GS, CP | gauche, droite, haut, bas ; coder et suivre un déplacement | flèches en direct → préparer les flèches puis lancer → avec des arbres à contourner → trouver la case d'arrivée |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
 
