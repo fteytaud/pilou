@@ -12,7 +12,7 @@ const ADDED = '#ffe082';
 const FINGERS = [{ x: 24, top: 12 }, { x: 39, top: 4 }, { x: 54, top: 10 }, { x: 69, top: 24 }];
 
 /** Une main : states[0] = pouce, puis index… auriculaire ; 'up', 'added' (levé par l'enfant) ou 'down'. */
-function handSVG(states) {
+export function handSVG(states) {
   const fill = s => (s === 'added' ? ADDED : SKIN);
   let raised = '';
   let folded = '';

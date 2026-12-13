@@ -47,6 +47,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
+| 🤲 Donne-moi ! | MS, GS, CP | préparer une quantité demandée | jusqu'à 5, Pilou compte aussi → jusqu'à 10 → nombre à lire ou doigts à regarder → à l'oreille, de 11 à 19 |
 | ⚖️ Plus ou moins ? | MS, GS, CP | comparer deux quantités, sans se fier à la place qu'elles prennent | plus (écart net) → plus ou moins, jusqu'à 10 → avec « autant » → nombres écrits jusqu'à 20 |
 | 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 |
 | 🚀 La fusée | GS, CP | compter à rebours, jusqu'au décollage | de 5 à 1 → de 10 à 1 → nombre caché → jusqu'à 20 |
