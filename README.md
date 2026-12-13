@@ -56,6 +56,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main (2 à 5) → dé (3 à 6) → deux mains (6 à 10) → sans image (4 + ? = 7) |
 | ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 |
 | 🍬 Les petits problèmes | GS, CP | retirer, ajouter, partager, trouver combien sont partis | objets ≤ 5 → objets ≤ 10, l'enfant barre lui-même → partage équitable entre 2 ou 3 → sans les objets |
+| 🏁 La course | GS, CP | repérer un rang (premier, cinquième, dernier, avant-dernier), dans les deux sens | 5 animaux → jusqu'au 5e, sens variable → 8 animaux, avant-dernier → dire la place d'un animal |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
 

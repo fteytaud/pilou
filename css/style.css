@@ -500,6 +500,18 @@ details.note summary { cursor: pointer; }
 }
 .btn-round.ok:disabled { opacity: .35; }
 
+/* La course */
+.choices.race { --cell: calc(min(100vw - 32px, 820px) / var(--cols)); width: min(100%, 820px); gap: 0; align-items: center;
+  border-bottom: 6px dashed rgba(59, 47, 92, .3); padding-bottom: 6px; }
+.card.racer { aspect-ratio: auto; background: none; box-shadow: none; border-radius: 18px; padding: 10px 0; font-size: min(calc(var(--cell) * .74), 72px); }
+.card.racer.right { background: #dff6dc; }
+.card.racer.focus { background: var(--card); transform: none; outline-width: 4px; }
+.racer-in { display: grid; justify-items: center; gap: 4px; }
+.race-rank { visibility: hidden; font-size: .5em; font-weight: 900; color: var(--accent); }
+.numbered .race-rank { visibility: visible; }
+.race-flag { justify-self: center; font-size: min(calc(var(--cell) * .85), 84px); line-height: 1; }
+.ord { font-size: .5em; }
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }

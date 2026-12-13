@@ -23,6 +23,7 @@ import dixEt from './dix-et.js';
 import manque from './manque.js';
 import additions from './additions.js';
 import problemes from './problemes.js';
+import rang from './rang.js';
 import suites from './suites.js';
 import memory from './memory.js';
 
@@ -31,6 +32,6 @@ import memory from './memory.js';
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
   syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire,
-  compter, donne, plusMoins, comptine, fusee, nombres, dixEt, manque, additions, problemes, suites,
+  compter, donne, plusMoins, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, suites,
   memory,
 ];
