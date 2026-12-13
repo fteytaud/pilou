@@ -10,10 +10,10 @@ const LEVELS = [
   { max: 30, grid: 20, ordered: false },
 ];
 
-/** Pilou récite les nombres affichés, en allumant chacun à son tour. */
-async function recite(ctx, tiles, values) {
+/** Pilou récite les nombres affichés, en allumant chacun à son tour. S'arrête dès que `active()` est faux. */
+export async function recite(ctx, tiles, values, active) {
   for (let i = 0; i < tiles.length; i++) {
-    if (!ctx.alive) return;
+    if (!ctx.alive || !active()) return;
     if (values[i] == null) { await sleep(500); continue; }
     tiles[i].classList.add('lit');
     await ctx.say(String(values[i]));
@@ -70,7 +70,7 @@ function nearOptions(N, max, extra = []) {
 }
 
 /** Une file de nombres avec une case « ? ». */
-function strip(ctx, values, hole) {
+export function strip(ctx, values, hole) {
   const slot = el('span', { class: 'slot-q' }, '?');
   const tiles = values.map((v, i) => (i === hole ? slot : el('span', { class: 'n' }, String(v))));
   ctx.stage.append(el('div', { class: 'sequence numbers' }, tiles));
@@ -80,7 +80,13 @@ function strip(ctx, values, hole) {
 function question(ctx, { values, hole, answer, q, extra, max, good }) {
   const { tiles, slot } = strip(ctx, values, hole);
   const spoken = values.map((v, i) => (i === hole ? null : v));
-  const ask = async () => { await recite(ctx, tiles, spoken); await ctx.say(q); };
+  let asking = 0; // une réponse de l'enfant interrompt la récitation
+  const ask = async () => {
+    const my = ++asking;
+    const active = () => my === asking;
+    await recite(ctx, tiles, spoken, active);
+    if (active()) await ctx.say(q);
+  };
   ctx.setReplay(ask);
   ask();
   return ctx.choice({
@@ -88,8 +94,8 @@ function question(ctx, { values, hole, answer, q, extra, max, good }) {
     cardClass: 'num',
     render: x => String(x),
     isCorrect: x => x === answer,
-    onGood: () => { slot.textContent = answer; slot.classList.add('filled'); return ctx.praise(good); },
-    onWrong: x => ctx.retry(`Non, ça c'est ${x}.`, 'Écoute bien la comptine.'),
+    onGood: () => { asking++; slot.textContent = answer; slot.classList.add('filled'); return ctx.praise(good); },
+    onWrong: x => { asking++; return ctx.retry(`Non, ça c'est ${x}.`, 'Écoute bien la comptine.'); },
   });
 }
 

@@ -456,6 +456,19 @@ details.note summary { cursor: pointer; }
 .pb-chips { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vmin, 28px); font-size: clamp(34px, 9vmin, 72px); font-weight: 900; }
 .pb-chip { white-space: nowrap; }
 
+/* La fusée */
+.launch { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 3vmin, 28px); width: 100%; }
+.rocket { font-size: clamp(64px, 17vmin, 130px); line-height: 1; transition: transform 1.6s cubic-bezier(.6, 0, .9, .5); pointer-events: none; }
+.rocket span { display: block; transform: rotate(-45deg); }
+.rocket.ready span { animation: rocket-shake .15s linear infinite; }
+@keyframes rocket-shake { 50% { transform: translateX(3px) rotate(-45deg); } }
+.rocket.go { transform: translateY(-120vh); }
+@media (max-height: 480px) and (orientation: landscape) {
+  .launch { flex-direction: row; justify-content: center; }
+  .launch .num-grid { width: min(70%, 480px); }
+  .stage > .rocket { position: absolute; left: 8%; top: 8%; }
+}
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }
