@@ -421,6 +421,24 @@ details.note summary { cursor: pointer; }
 @keyframes boing { 0% { transform: scale(1); } 30% { transform: scale(1.2, .85); } 60% { transform: scale(.9, 1.1); } 100% { transform: scale(1); } }
 .pop { animation: pop .4s; }
 
+/* Plus ou moins ? */
+.choices:has(.pile-card) { width: min(100%, 560px, calc((100dvh - 190px) * 2)); }
+.pile-card { aspect-ratio: auto; padding: 0; }
+/* Les deux tas restent bien visibles après la réponse, pour les comparer. */
+.pile-card.card.wrong, .choices.locked .pile-card.card:not(.right) { opacity: .7; }
+.pile { position: relative; width: 100%; aspect-ratio: 1; }
+.pile .jeton { position: absolute; width: 13%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--dot); transition: left .6s, top .6s, opacity .4s; }
+.pile.orange { --dot: #fb8c00; }
+.pile.blue { --dot: #1e88e5; }
+.pile .jeton.extra { outline: 3px solid var(--ink); outline-offset: 1px; }
+.pile.written b { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(64px, 18vmin, 130px); line-height: 1; transition: transform .5s; }
+.pile.written .jeton { opacity: 0; }
+.pile.written.tidy .jeton { opacity: 1; }
+.pile.written.tidy b { transform: translateY(-31%) scale(.5); }
+.pile-card:has(.same) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+.same { display: block; font-size: clamp(40px, 10vmin, 72px); font-weight: 900; line-height: 1.15; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

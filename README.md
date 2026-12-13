@@ -46,6 +46,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
+| ⚖️ Plus ou moins ? | MS, GS, CP | comparer deux quantités, sans se fier à la place qu'elles prennent | plus (écart net) → plus ou moins, jusqu'à 10 → avec « autant » → nombres écrits jusqu'à 20 |
 | 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 |
 | 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 |
 | 🔟 Dix et… | GS, CP | reconnaître les nombres de 11 à 19 (14, c'est 10 et 4) | jetons et nombres (11 à 16) → jetons (11 à 19) → à l'oreille, avec pièges (4, 41) |
