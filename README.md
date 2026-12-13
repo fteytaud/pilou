@@ -43,6 +43,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 images |
 | 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images |
 | 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
+| 🗣️ Le son des lettres | GS, CP | le son que fait une lettre, et pas son nom (s fait « sss ») | voyelles et s, f, m, r, l → avec v, z, j, n, e → première lettre d'un mot → de la lettre à l'image |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
@@ -71,7 +72,9 @@ L'espace parents est protégé par une multiplication (7 × 8…), pour que les 
 **Dans l'application** : *Espace parents → Enregistrer ma voix*. Appuie sur ● Enregistrer, dis la phrase, puis ■ Stop.
 Ta voix remplace aussitôt la synthèse pour cette phrase. Les silences sont coupés et le volume égalisé automatiquement.
 Les phrases les plus fréquentes (félicitations, consignes) sont proposées d'emblée ; les autres apparaissent dès que
-les enfants les ont entendues. Il faut une adresse sécurisée pour accéder au micro (`localhost` ou `https://`).
+les enfants les ont entendues.
+Les **sons des lettres** (« sss », « fff »…) sont à enregistrer en priorité : c'est ce que la synthèse dit le moins bien.
+Cherche « son de la lettre » dans la liste, et dis le son seul, sans « e » derrière. Il faut une adresse sécurisée pour accéder au micro (`localhost` ou `https://`).
 
 Ces enregistrements restent **sur l'appareil** (IndexedDB du navigateur). Pour les avoir partout :
 1. les télécharger (bouton ⬇, fichiers `.wav` déjà nommés correctement) ;

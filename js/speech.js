@@ -1,6 +1,7 @@
 // Voix : un enregistrement (audio/voix/<nom>.mp3…) s'il existe, sinon la synthèse vocale.
 import { getState, save, logSpoken } from './storage.js';
 import { sleep } from './ui.js';
+import { SPOKEN_AS } from './data.js';
 import { loadRecordings } from './recorder.js';
 
 const hasTTS = 'speechSynthesis' in window;
@@ -92,7 +93,7 @@ function speakOne(text) {
     }
     if (!hasTTS) { setTimeout(done, 300); return; }
 
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(SPOKEN_AS[text] ?? text);
     u.lang = voice?.lang ?? 'fr-FR';
     if (voice) u.voice = voice;
     u.rate = getState().settings.rate ?? 0.9;

@@ -6,7 +6,7 @@ import { el, pick, randInt, confetti, animate } from './ui.js';
 import { ACTIVITIES } from './activities/index.js';
 import parcours from './activities/parcours.js';
 import { runSession, PRAISE, RETRY } from './runner.js';
-import { STICKERS, AVATARS, GRADES, DEFAULT_DAILY_LIMIT } from './data.js';
+import { STICKERS, AVATARS, GRADES, DEFAULT_DAILY_LIMIT, LETTER_SOUNDS } from './data.js';
 
 const root = document.getElementById('app');
 const gradeLabel = g => GRADES.find(([k]) => k === g)?.[1] ?? g;
@@ -306,7 +306,11 @@ const COMMON_PHRASES = [
   'Retourne les cartes et trouve les paires !', 'Tu as trouvé toutes les paires !',
   "Qu'est-ce qui vient après ?", 'Lis le mot et touche la bonne image !',
   'Pilou est fatigué. On rejoue demain !',
+  ...Object.values(LETTER_SOUNDS).map(s => s.son),
 ];
+// « sss » seul ne serait pas clair dans la liste.
+const SOUND_LABELS = Object.fromEntries(Object.entries(LETTER_SOUNDS).map(([l, s]) => [s.son, `${s.son} (le son de la lettre ${l})`]));
+const phraseLabel = text => SOUND_LABELS[text] ?? text;
 let recFilter = 'todo';
 let recQuery = '';
 let recording = null; // { key, session }
@@ -335,7 +339,7 @@ function recordingsSection() {
     counter.textContent = `${entries.filter(([k]) => hasRecording(k)).length} / ${entries.length} phrases avec ta voix.`;
     const shown = entries
       .filter(([k]) => recFilter === 'all' || (recFilter === 'done') === hasRecording(k))
-      .filter(([, t]) => !recQuery || t.toLowerCase().includes(recQuery))
+      .filter(([, t]) => !recQuery || phraseLabel(t).toLowerCase().includes(recQuery))
       .sort((a, b) => (common.has(b[0]) - common.has(a[0])) || a[1].localeCompare(b[1], 'fr'));
     list.replaceChildren(...(shown.length ? shown.map(([k, text]) => row(k, text)) : [el('p', { class: 'note' }, 'Aucune phrase ici.')]));
   }
@@ -346,7 +350,7 @@ function recordingsSection() {
     return el('div', { class: `phrase ${src ? 'ok' : ''} ${isRec ? 'recording' : ''}` },
       el('span', { title: { local: 'Ta voix (cet appareil)', file: 'Fichier audio/voix/' }[src] ?? 'Voix de synthèse' },
         { local: '🎙️', file: '📁' }[src] ?? '⬜'),
-      el('button', { class: 'ptext', title: 'Écouter', onClick: () => say(text) }, '▶ ', text),
+      el('button', { class: 'ptext', title: 'Écouter', onClick: () => say(text) }, '▶ ', phraseLabel(text)),
       el('div', { class: 'pbtns' },
         ok && el('button', { class: `btn small rec ${isRec ? 'on' : ''}`, onClick: () => toggle(key, text) }, isRec ? '■ Stop' : '● Enregistrer'),
         src === 'local' && el('a', { class: 'btn small', href: localRecordingURL(key), download: `${key}.wav`, title: 'Télécharger' }, '⬇'),

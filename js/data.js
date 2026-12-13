@@ -266,6 +266,33 @@ export const LETTER_NAMES = {
   n: 'ène', o: 'o', p: 'pé', q: 'ku', r: 'erre', s: 'esse', t: 'té', u: 'u', v: 'vé', w: 'double vé', x: 'ixe', y: 'i grec', z: 'zède',
 };
 
+// Le SON des lettres (pas leur nom), avec des mots repères qui commencent par ce son.
+// son : le texte affiché dans la liste des phrases à enregistrer ; say : ce que dit la voix de synthèse.
+// Sans c, g, k, q, h, x, y, w : leur son change selon le mot, ou se partage entre plusieurs lettres.
+export const LETTER_SOUNDS = Object.fromEntries([
+  ['a', 'aaa', 'a', [['avion', '✈️'], ['ananas', '🍍'], ['abeille', '🐝'], ['avocat', '🥑']]],
+  ['e', 'eee', 'euh', [['renard', '🦊']]],
+  ['i', 'iii', 'i', [['île', '🏝️']]],
+  ['o', 'ooo', 'o', [['orange', '🍊'], ['os', '🦴'], ['ordinateur', '💻']]],
+  ['u', 'uuu', 'u', [['usine', '🏭']]],
+  ['s', 'sss', 'se', [['serpent', '🐍'], ['soleil', '☀️'], ['sapin', '🎄'], ['souris', '🐭'], ['salade', '🥗']]],
+  ['f', 'fff', 'feu', [['fusée', '🚀'], ['fourmi', '🐜'], ['fantôme', '👻'], ['fourchette', '🍴']]],
+  ['v', 'vvv', 'veut', [['vélo', '🚲'], ['vache', '🐄'], ['voiture', '🚗'], ['valise', '🧳']]],
+  ['z', 'zzz', 'zeu', [['zèbre', '🦓'], ['zéro', '0️⃣']]],
+  ['m', 'mmm', 'me', [['moto', '🏍️'], ['maison', '🏠'], ['mouton', '🐑'], ['maïs', '🌽']]],
+  ['n', 'nnn', 'ne', [['nuage', '☁️'], ['nez', '👃'], ['nounours', '🧸']]],
+  ['r', 'rrr', 're', [['robot', '🤖'], ['roi', '🤴'], ['renard', '🦊'], ['rose', '🌹']]],
+  ['l', 'lll', 'le', [['lune', '🌙'], ['lapin', '🐰'], ['lion', '🦁'], ['loup', '🐺']]],
+  ['j', 'jjj', 'je', [['jus', '🧃'], ['journal', '📰'], ['jongleur', '🤹']]],
+  ['b', 'beu', 'beu', [['ballon', '🎈'], ['bateau', '⛵'], ['banane', '🍌'], ['bébé', '👶']]],
+  ['d', 'deu', 'deux', [['dinosaure', '🦕'], ['dauphin', '🐬'], ['dent', '🦷'], ['dé', '🎲']]],
+  ['p', 'peu', 'peu', [['pomme', '🍎'], ['papillon', '🦋'], ['poule', '🐔'], ['pizza', '🍕']]],
+  ['t', 'teu', 'teu', [['tomate', '🍅'], ['tortue', '🐢'], ['tigre', '🐯'], ['tambour', '🥁']]],
+].map(([l, son, say, words]) => [l, { son, say, words: words.map(([w, e]) => ({ w, e })) }]));
+
+// « sss » -> « se » : ce que la synthèse vocale doit lire à la place du texte.
+export const SPOKEN_AS = Object.fromEntries(Object.values(LETTER_SOUNDS).map(s => [s.son, s.say]));
+
 // Lettres qui se confondent facilement : on les propose ensemble.
 export const CONFUSABLE = [['b', 'd', 'p', 'q'], ['m', 'n', 'u'], ['f', 't'], ['i', 'j', 'l'], ['a', 'o', 'e'], ['M', 'N', 'W'], ['E', 'F'], ['O', 'Q', 'C'], ['P', 'R', 'B']];
 

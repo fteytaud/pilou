@@ -439,6 +439,12 @@ details.note summary { cursor: pointer; }
 .pile-card:has(.same) { grid-column: 1 / -1; width: 50%; justify-self: center; }
 .same { display: block; font-size: clamp(40px, 10vmin, 72px); font-weight: 900; line-height: 1.15; }
 
+/* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }
+  .model ~ .choices .card, .model-card ~ .choices .card { width: 112px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
