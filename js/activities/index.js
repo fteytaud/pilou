@@ -13,6 +13,7 @@ import lettres from './lettres.js';
 import sonLettres from './son-lettres.js';
 import tracer from './tracer.js';
 import lire from './lire.js';
+import joursSaisons from './jours-saisons.js';
 import compter from './compter.js';
 import donne from './donne.js';
 import plusMoins from './plus-moins.js';
@@ -32,7 +33,7 @@ import memory from './memory.js';
 // L'ordre est celui de la carte : d'abord le langage, puis les maths, puis les jeux.
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
-  syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire,
+  syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, joursSaisons,
   compter, donne, plusMoins, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, suites,
   memory,
 ];

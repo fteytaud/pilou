@@ -525,6 +525,17 @@ details.note summary { cursor: pointer; }
   .hunt.n12 { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(100%, calc((100dvh - 130px) * 3)); }
 }
 
+/* Les jours et les saisons */
+.week { display: flex; gap: clamp(4px, 1.2vmin, 10px); }
+.week span { display: grid; place-items: center; width: clamp(40px, 10vmin, 72px); height: clamp(44px, 11vmin, 80px); background: var(--card); border-radius: 14px; box-shadow: var(--shadow); font-size: clamp(22px, 5.5vmin, 40px); font-weight: 900; transition: background .2s, transform .2s; }
+.week .today { outline: 5px solid var(--accent); }
+.week .lit { background: var(--gold); transform: scale(1.06); }
+.card.word-card { aspect-ratio: auto; min-height: clamp(76px, 17vmin, 140px); padding: 8px 2px; font-size: clamp(19px, 5vmin, 38px); font-weight: 800; }
+.season-in { display: grid; justify-items: center; gap: 2px; }
+.season-in span { font-size: clamp(44px, 11vmin, 90px); line-height: 1.1; }
+.season-in small { font-size: clamp(17px, 4vmin, 30px); }
+.month { font-size: clamp(34px, 8vmin, 64px); font-weight: 900; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 28px; }
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }
