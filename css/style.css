@@ -512,6 +512,19 @@ details.note summary { cursor: pointer; }
 .race-flag { justify-self: center; font-size: min(calc(var(--cell) * .85), 84px); line-height: 1; }
 .ord { font-size: .5em; }
 
+/* La chasse aux formes */
+.choices:has(.figure) { width: min(100%, 520px, calc(100dvh - 130px)); }
+.hunt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2vmin, 18px); width: min(100%, 640px); }
+.card.figure { padding: 6%; }
+.card.figure .shape, .card.figure svg { display: block; width: 100%; height: 100%; }
+.card.found { background: #dff6dc; outline: 5px solid var(--good); }
+.card.found.pop { animation: pop .4s; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .choices:has(.figure) { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 640px); }
+  .hunt { width: min(100%, calc((100dvh - 130px) * 2)); }
+  .hunt.n12 { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(100%, calc((100dvh - 130px) * 3)); }
+}
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }
