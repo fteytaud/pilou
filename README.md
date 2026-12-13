@@ -53,6 +53,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🔟 Dix et… | GS, CP | reconnaître les nombres de 11 à 19 (14, c'est 10 et 4) | jetons et nombres (11 à 16) → jetons (11 à 19) → à l'oreille, avec pièges (4, 41) |
 | ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main (2 à 5) → dé (3 à 6) → deux mains (6 à 10) → sans image (4 + ? = 7) |
 | ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 |
+| 🍬 Les petits problèmes | GS, CP | retirer, ajouter, partager, trouver combien sont partis | objets ≤ 5 → objets ≤ 10, l'enfant barre lui-même → partage équitable entre 2 ou 3 → sans les objets |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
 

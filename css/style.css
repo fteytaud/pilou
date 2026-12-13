@@ -439,6 +439,23 @@ details.note summary { cursor: pointer; }
 .pile-card:has(.same) { grid-column: 1 / -1; width: 50%; justify-self: center; }
 .same { display: block; font-size: clamp(40px, 10vmin, 72px); font-weight: 900; line-height: 1.15; }
 
+/* Les petits problèmes */
+.pb-scene { width: min(100%, 640px); background: rgba(255, 255, 255, .55); border-radius: var(--radius); padding: clamp(10px, 2.5vmin, 22px); }
+.pb-items { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.5vmin, 14px); }
+.pb-item { position: relative; font-size: clamp(38px, 9vmin, 64px); line-height: 1.15; transition: opacity .4s, transform .4s; }
+.pb-item.gone { opacity: .45; }
+.pb-item.gone::after { content: ''; position: absolute; left: -4%; right: -4%; top: 47%; height: 6px; border-radius: 3px; background: #d32f2f; transform: rotate(-40deg); }
+.pb-item.late { opacity: 0; transform: translateY(-30px); }
+.pb-item.given { opacity: .12; }
+.pb-share { display: grid; gap: clamp(8px, 2vmin, 18px); }
+.pb-plates { display: flex; gap: clamp(8px, 2vmin, 16px); }
+.pb-plate { flex: 1; min-width: 0; background: var(--card); border-radius: 20px; padding: 6px; min-height: clamp(72px, 17vmin, 130px);
+  display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 2px; }
+.pb-kid { flex-basis: 100%; text-align: center; font-size: clamp(28px, 6.5vmin, 48px); line-height: 1.1; }
+.pb-given { font-size: clamp(22px, 5vmin, 38px); line-height: 1.15; animation: pop .3s; }
+.pb-chips { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vmin, 28px); font-size: clamp(34px, 9vmin, 72px); font-weight: 900; }
+.pb-chip { white-space: nowrap; }
+
 /* Téléphone couché : sous une image modèle, les réponses tiennent sur une seule ligne. */
 @media (max-height: 480px) and (orientation: landscape) {
   .model ~ .choices, .model-card ~ .choices { display: flex; justify-content: center; width: 100%; }
