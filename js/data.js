@@ -190,6 +190,15 @@ export const STICKERS = [
   '🐧', '🦜', '🦩', '🐝', '🎸', '🥁', '🎺', '⚽', '🏀', '🎨', '🧸', '👑',
 ];
 
+// Un trophée par album terminé, dans cet ordre (puis on reprend au début).
+export const TROPHIES = [
+  { e: '🏆', un: "une coupe d'or" },
+  { e: '🏅', un: 'une médaille' },
+  { e: '💎', un: 'un diamant' },
+  { e: '🔮', un: 'une boule magique' },
+  { e: '🗿', un: 'une statue géante' },
+];
+
 export const AVATARS = ['🦁', '🐯', '🐻', '🐼', '🐰', '🦊', '🐸', '🐵', '🦄', '🐱', '🐶', '🐨', '🐧', '🦖', '🐙', '🦋'];
 
 export const GRADES = [

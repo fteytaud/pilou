@@ -70,6 +70,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 en alternant langage et maths (sans l'imagier ni le memory). Chaque jeu garde et fait évoluer son propre niveau.
 
 **Séance** : 5 questions (moins pour l'imagier et le memory), puis un autocollant pour l'album.
+Quand l'album est complet (48 autocollants), l'enfant gagne un trophée et un nouvel album commence ; ses niveaux et ses progrès ne changent pas.
 **Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.
 On peut aussi le régler à la main dans *Espace parents → Progrès*.

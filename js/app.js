@@ -6,7 +6,7 @@ import { el, pick, randInt, confetti, animate } from './ui.js';
 import { ACTIVITIES, THEMES, themeOf } from './activities/index.js';
 import parcours from './activities/parcours.js';
 import { runSession, PRAISE, RETRY } from './runner.js';
-import { STICKERS, AVATARS, GRADES, DEFAULT_DAILY_LIMIT, LETTER_SOUNDS } from './data.js';
+import { STICKERS, TROPHIES, AVATARS, GRADES, DEFAULT_DAILY_LIMIT, LETTER_SOUNDS } from './data.js';
 
 const root = document.getElementById('app');
 const gradeLabel = g => GRADES.find(([k]) => k === g)?.[1] ?? g;
@@ -48,7 +48,7 @@ function home() {
 const FLAT_MAP_MAX = 9; // au-delà, la carte montre des thèmes au lieu de tous les jeux
 
 const mapBar = (p, onBack, here) => topbar(onBack, [el('span', { class: 'avatar sm' }, p.avatar), p.name],
-  el('button', { class: 'btn-pill', onClick: () => album(p, here) }, '📒 ', String(p.stickers.length)));
+  el('button', { class: 'btn-pill', onClick: () => album(p, here) }, p.trophies > 0 && el('span', { class: 'cups' }, `🏆 ${p.trophies} `), '📒 ', String(p.stickers.length)));
 
 function map(p) {
   const tired = limitReached(p);
@@ -111,16 +111,28 @@ function play(p, a, back) {
 }
 
 /* ---------- Récompense ---------- */
+const trophy = i => TROPHIES[i % TROPHIES.length];
+const missingStickers = p => STICKERS.filter(s => !p.stickers.includes(s));
+
+/** Album complet : un trophée de plus et un album vide. Les niveaux et les progrès ne bougent pas. */
+function closeAlbum(p) {
+  if (missingStickers(p).length) return null;
+  p.trophies = (p.trophies ?? 0) + 1;
+  p.stickers = [];
+  return trophy(p.trophies - 1);
+}
+
 function reward(p, a, back, leveledUp = false) {
-  const owned = new Set(p.stickers);
-  const fresh = STICKERS.filter(s => !owned.has(s));
-  const sticker = pick(fresh.length ? fresh : STICKERS);
-  if (fresh.length) p.stickers.push(sticker);
+  const before = closeAlbum(p); // album déjà plein avant l'arrivée des trophées
+  const sticker = pick(missingStickers(p));
+  p.stickers.push(sticker);
+  const won = closeAlbum(p) ?? before;
   save();
+  if (won) return trophyWon(p, won, sticker, back, leveledUp);
   screen('reward',
     el('div', { class: 'sticker-big' }, sticker),
     el('h2', {}, `Bravo ${p.name} !`),
-    el('p', {}, fresh.length ? 'Un nouvel autocollant pour ton album !' : 'Ton album est complet, champion !'),
+    el('p', {}, 'Un nouvel autocollant pour ton album !'),
     leveledUp && el('p', { class: 'levelup-note' }, '⬆️ Niveau supérieur ! La prochaine fois, ce sera plus difficile.'),
     el('div', { class: 'row' },
       el('button', { class: 'btn-big', onClick: () => (limitReached(p) ? map(p) : play(p, a, back)) }, '🔁 Encore'),
@@ -130,11 +142,42 @@ function reward(p, a, back, leveledUp = false) {
   sayAll([`Bravo ${p.name} ! Tu as gagné un autocollant !`, leveledUp && 'Et tu passes au niveau supérieur !']);
 }
 
+/** Le dernier autocollant de l'album : on fête le trophée. */
+function trophyWon(p, won, sticker, back, leveledUp) {
+  screen('reward',
+    el('div', { class: 'sticker-big' }, won.e),
+    el('h2', {}, `Bravo ${p.name} !`),
+    el('p', {}, `${sticker} Ton album est complet ! Tu gagnes ${won.un} !`),
+    el('p', {}, '📒 Un nouvel album commence.'),
+    leveledUp && el('p', { class: 'levelup-note' }, '⬆️ Niveau supérieur ! La prochaine fois, ce sera plus difficile.'),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn-big', onClick: () => album(p, back) }, '🏆 Mes trophées'),
+      el('button', { class: 'btn-big alt', onClick: back }, '🗺️ La carte')));
+  sfx.win();
+  confetti(90);
+  sayAll([`Bravo ${p.name} ! Ton album est complet !`, `Tu gagnes ${won.un} !`, 'Et maintenant, un nouvel album commence.', leveledUp && 'Et tu passes au niveau supérieur !']);
+}
+
+/** Les trophées gagnés, puis le prochain en gris. */
+function trophyShelf(p) {
+  const n = p.trophies ?? 0;
+  return el('div', { class: 'shelf' },
+    Array.from({ length: n }, (_, i) => el('button', {
+      'aria-label': trophy(i).un,
+      onClick: e => { sfx.tap(); animate(e.currentTarget, 'boing'); say(`Tu as gagné ${trophy(i).un} !`); },
+    }, trophy(i).e)),
+    el('button', {
+      class: 'next', 'aria-label': 'Prochain trophée',
+      onClick: () => { sfx.tap(); say(`Remplis ton album, et tu gagneras ${trophy(n).un} !`); },
+    }, trophy(n).e));
+}
+
 /* ---------- Album d'autocollants ---------- */
 function album(p, back = () => map(p)) {
   const owned = new Set(p.stickers);
   screen('album',
     topbar(back, ['📒 ', `${owned.size} / ${STICKERS.length}`]),
+    trophyShelf(p),
     el('div', { class: 'album-grid' }, STICKERS.map(s => (owned.has(s)
       ? el('button', { class: 'slot full', onClick: e => { sfx.tap(); animate(e.currentTarget, 'boing'); } }, s)
       : el('div', { class: 'slot' }, '?')))));
@@ -174,7 +217,7 @@ function parent({ firstRun = false } = {}) {
     s.profiles.map(p => el('div', { class: 'prow' },
       el('span', { class: 'avatar sm' }, p.avatar),
       el('div', { class: 'pinfo' }, el('strong', {}, p.name),
-        el('small', {}, `${gradeLabel(p.grade)} · ${p.stickers.length} autocollants · ${p.dailyLimit ? `${p.dailyLimit} séances/jour` : 'sans limite'}`)),
+        el('small', {}, `${gradeLabel(p.grade)} · ${p.stickers.length} autocollants · ${p.trophies ? `${p.trophies} 🏆 · ` : ''}${p.dailyLimit ? `${p.dailyLimit} séances/jour` : 'sans limite'}`)),
       el('button', { class: 'btn', onClick: () => stats(p) }, 'Progrès'),
       el('button', { class: 'btn', onClick: () => profileForm(p) }, 'Modifier'))),
     el('button', { class: 'btn primary', onClick: () => profileForm(null) }, '+ Ajouter un enfant'),
