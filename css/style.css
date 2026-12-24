@@ -797,6 +797,15 @@ details.note summary { cursor: pointer; }
   .choices:has(.intrus) { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 680px); }
 }
 
+/* Pause après une erreur : les cartes restent lisibles, une barre se vide dessous (durée : PAUSE dans runner.js) */
+.choices { position: relative; }
+.choices.paused .card { filter: opacity(.55); }
+.choices.paused::after {
+  content: ''; position: absolute; left: 15%; right: 15%; top: calc(100% + 12px); height: 12px;
+  border-radius: 99px; background: var(--gold); transform-origin: left; animation: drain 3s linear both;
+}
+@keyframes drain { to { transform: scaleX(0); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

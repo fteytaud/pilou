@@ -78,7 +78,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 en alternant langage et maths (sans l'imagier, les memory, les 7 familles, la bataille, le jeu de l'oie, le loto ni le sudoku). Chaque jeu garde et fait évoluer son propre niveau.
 
 **Séance** : 5 questions (une partie pour les memory, les 7 familles, la bataille, le loto et le jeu de l'oie, deux grilles pour le sudoku, moins de questions pour l'imagier), puis un autocollant pour l'album.
-**Réponses au hasard** (GS et CP) : dans les jeux à questions, à partir de 4 erreurs sur 5 questions (2 comptées au plus par question), l'enfant ne gagne pas d'autocollant et perd le dernier. Pilou le prévient avant.
+**Réponses au hasard** (GS et CP) : après une erreur, les cartes se bloquent 3 secondes. dans les jeux à questions, à partir de 4 erreurs sur 5 questions (2 comptées au plus par question), l'enfant ne gagne pas d'autocollant et perd le dernier. Pilou le prévient avant.
 Quand l'album est complet (48 autocollants), l'enfant gagne un trophée et un nouvel album commence ; ses niveaux et ses progrès ne changent pas.
 **Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (2 grilles réussies pour le sudoku, 1 partie réussie pour les memory, les 7 familles, la bataille, le loto et le jeu de l'oie), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.

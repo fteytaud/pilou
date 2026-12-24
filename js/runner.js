@@ -54,9 +54,10 @@ async function stepBanner(stage, game) {
   banner.remove();
 }
 
-// Répondre au hasard fait perdre un autocollant (GS et CP seulement : les petits ont le droit de tâtonner).
+// Répondre au hasard bloque les cartes un moment et fait perdre un autocollant (GS et CP seulement : les petits ont le droit de tâtonner).
 const CAREFUL_GRADES = ['GS', 'CP', 'TOUT'];
 const MAX_ERRORS = 0.8; // erreurs par question : 4 pour une séance de 5
+const PAUSE = 3000; // après une erreur, les cartes ne répondent plus (ms)
 const PER_QUESTION = 2; // au-delà, la bonne carte clignote déjà : on ne compte plus
 
 /**
@@ -155,18 +156,27 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
 /**
  * Question à choix : l'enfant touche une carte.
  * - mauvaise réponse : la carte se grise ; après `hintAfter` erreurs, la bonne carte clignote.
+ * - en GS et CP, les cartes se bloquent un moment après une erreur : cliquer vite ne sert à rien.
  * Résout { firstTry } quand la bonne carte est touchée.
  */
 function choice(ctx, { items, render, isCorrect, cols, cardClass = '', onGood, onWrong, onReady, hintAfter = 2 }) {
   return new Promise(resolve => {
     let tries = 0;
     let done = false;
+    let paused = false;
+    const pause = async () => {
+      paused = true;
+      grid.classList.add('paused');
+      await sleep(PAUSE);
+      paused = false;
+      grid.classList.remove('paused');
+    };
     const grid = el('div', { class: 'choices', style: { '--cols': cols ?? items.length } });
     const buttons = items.map(item => {
       const b = el('button', {
         class: `card choice ${cardClass}`,
         onClick: async () => {
-          if (done || b.classList.contains('wrong')) return;
+          if (done || paused || b.classList.contains('wrong')) return;
           if (isCorrect(item)) {
             done = true;
             b.classList.add('right');
@@ -176,6 +186,7 @@ function choice(ctx, { items, render, isCorrect, cols, cardClass = '', onGood, o
           } else {
             tries++;
             ctx.wrong++;
+            if (CAREFUL_GRADES.includes(ctx.profile.grade)) pause();
             b.classList.add('wrong');
             if (tries >= hintAfter) buttons[items.findIndex(isCorrect)].classList.add('hint');
             await (onWrong ? onWrong(item) : ctx.retry());
