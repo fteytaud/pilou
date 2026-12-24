@@ -31,6 +31,7 @@ import rang from './rang.js';
 import chasseFormes from './chasse-formes.js';
 import chemin from './chemin.js';
 import suites from './suites.js';
+import sudoku from './sudoku.js';
 import memory from './memory.js';
 import memoryNombres from './memory-nombres.js';
 import familles from './familles.js';
@@ -40,7 +41,7 @@ import familles from './familles.js';
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
   syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, construire, joursSaisons,
-  compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites,
+  compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites, sudoku,
   memory, memoryNombres, familles,
 ];
 
@@ -51,6 +52,6 @@ export const THEMES = [
   { title: 'Compter et comparer', emoji: '🎲', color: '#1565c0', games: [petitsNombres, compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, memoryNombres] },
   { title: 'Les calculs', emoji: '🧮', color: '#c62828', games: [manque, additions, problemes] },
   { title: "Les formes et l'espace", emoji: '📐', color: '#2e7d32', games: [formes, ombres, grandPetit, rang, chasseFormes, chemin] },
-  { title: 'Découvrir et jouer', emoji: '🌍', color: '#b45309', games: [imagier, ouest, couleurs, joursSaisons, suites, memory, familles] },
+  { title: 'Découvrir et jouer', emoji: '🌍', color: '#b45309', games: [imagier, ouest, couleurs, joursSaisons, suites, sudoku, memory, familles] },
 ];
 export const themeOf = a => THEMES.find(t => t.games.includes(a)) ?? THEMES.at(-1);

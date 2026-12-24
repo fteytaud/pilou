@@ -740,6 +740,27 @@ details.note summary { cursor: pointer; }
 .mcard .front .mn-both b { font-size: calc(var(--size) * .44); }
 .mn-both .mn-frames { width: 66%; }
 
+/* Le sudoku d'images */
+.su { --c: min(112px, calc((100vw - 52px) / var(--n) - 5px), calc((100dvh - 270px) / var(--n) - 5px)); display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 3vmin, 24px); }
+.su-board { display: grid; grid-template-columns: repeat(var(--n), var(--c)); grid-auto-rows: var(--c); gap: 5px; padding: 8px; background: var(--accent); border-radius: 20px; }
+.su-cell { display: grid; place-items: center; padding: 0; border-radius: calc(var(--c) * .16); background: var(--card); font-size: calc(var(--c) * .64); line-height: 1; }
+.su-cell.tint { background: #ffe0b2; }
+.su-cell.hole { box-shadow: inset 0 0 0 3px rgba(106, 27, 154, .35); }
+.su-cell.near { filter: brightness(.9); }
+.su-cell.chosen { background: var(--gold); box-shadow: inset 0 0 0 4px #fff; }
+.su-cell.filled { animation: pop .3s; }
+.su-cell.clash { outline: 5px solid #e53935; outline-offset: -2px; z-index: 1; }
+.su-palette { display: flex; justify-content: center; gap: clamp(6px, 2vmin, 16px); }
+.su-pick { display: grid; place-items: center; width: min(84px, calc((100vw - 32px) / var(--n) - 8px)); aspect-ratio: 1; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); font-size: min(54px, calc((100vw - 32px) / var(--n) * .58)); line-height: 1; }
+.su-pick:active { transform: scale(.93); }
+.su-pick.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
+.su-pick.shake { animation: shake .4s; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .su { --c: min(80px, calc((100dvh - 136px) / var(--n) - 5px)); flex-direction: row; justify-content: center; gap: 28px; }
+  .su-palette { display: grid; grid-template-columns: repeat(2, 68px); }
+  .su-pick { width: 68px; font-size: 42px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
