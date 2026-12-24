@@ -1,4 +1,4 @@
-import { SYLLABLES, READ_WORDS } from '../data.js';
+import { SYLLABLES, READ_WORDS, LOOKALIKES, PHRASES } from '../data.js';
 import { el, pick, sample, shuffle } from '../ui.js';
 
 function syllableQuestion(ctx) {
@@ -39,14 +39,57 @@ function wordQuestion(ctx) {
   });
 }
 
+/** Niveau 6 : l'image est donnée, trouver le mot écrit parmi des mots qui se ressemblent. */
+function lookalikeQuestion(ctx) {
+  const { e, w, others } = pick(LOOKALIKES);
+  const q = "Regarde l'image, et trouve le mot !";
+  ctx.stage.append(el('button', { class: 'card model-card', onClick: () => ctx.say(w) }, e));
+  ctx.setReplay(() => ctx.say(q));
+  ctx.say(q);
+  return ctx.choice({
+    items: shuffle([w, ...others]),
+    cardClass: 'word-card',
+    render: x => x,
+    isCorrect: x => x === w,
+    onGood: () => ctx.praise(`C'est écrit : ${w} !`),
+    onWrong: x => ctx.retry(`Non, là c'est écrit : ${x}.`, `Cherche : ${w}.`),
+  });
+}
+
+/** Niveau 7 : lire une phrase. Les 4 images mélangent 2 animaux et 2 objets : il faut tout lire. */
+function phraseQuestion(ctx) {
+  const who = sample(PHRASES.who, 2);
+  const [verb, objects] = pick(PHRASES.what);
+  const what = sample(objects, 2);
+  const all = who.flatMap(a => what.map(b => ({ text: `${a[0]} ${verb} ${b[0]}.`, e: a[1] + b[1] })));
+  const target = pick(all);
+  const q = 'Lis la phrase et touche la bonne image !';
+  ctx.stage.append(el('div', { class: 'word sentence' }, target.text));
+  ctx.setReplay(() => ctx.say(q));
+  ctx.say(q);
+  return ctx.choice({
+    items: shuffle(all),
+    cols: 2,
+    cardClass: 'duo',
+    render: x => x.e,
+    isCorrect: x => x === target,
+    onGood: () => ctx.praise(target.text),
+    onWrong: x => ctx.retry(`Non, ça c'est : ${x.text}`, 'Relis bien la phrase.'),
+  });
+}
+
 export default {
   id: 'lire',
   title: 'Lire',
   emoji: '📖',
   color: '#00897b',
   grades: ['GS', 'CP'],
-  maxLevel: 5,
+  maxLevel: 7,
   questions: 5,
   startLevel: g => ({ GS: 1, CP: 2 }[g] ?? 1),
-  play: ctx => (ctx.level === 1 ? syllableQuestion(ctx) : wordQuestion(ctx)),
+  play(ctx) {
+    if (ctx.level === 1) return syllableQuestion(ctx);
+    if (ctx.level === 6) return lookalikeQuestion(ctx);
+    return ctx.level === 7 ? phraseQuestion(ctx) : wordQuestion(ctx);
+  },
 };

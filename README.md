@@ -38,14 +38,14 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 👤 Les ombres | TPS, PS, MS | discrimination visuelle | 2 → 3 → 4 silhouettes |
 | 🐘 Grand ou petit ? | TPS, PS, MS | comparer des tailles | écarts de taille de plus en plus fins |
 | 🖐️ Un, deux, trois | TPS, PS | petites quantités | 1 à 3, puis 1 à 5 |
-| 👏 Les syllabes | MS, GS, CP | taper les syllabes d'un mot | mots de 2 → 3 → 4 syllabes |
+| 👏 Les syllabes | MS, GS, CP | taper les syllabes d'un mot | mots de 2 → 3 → 4 syllabes → mots longs → mot à trouver seul → « quel mot a 3 syllabes ? » |
 | 👂 Le premier son | GS, CP | son d'attaque | 2 → 3 → 4 → 6 images |
 | 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 → 6 images |
 | 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images → 6 images |
 | 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
 | 🗣️ Le son des lettres | GS, CP | le son que fait une lettre, et pas son nom (s fait « sss ») | voyelles et s, f, m, r, l → avec v, z, j, n, e → première lettre d'un mot → de la lettre à l'image |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
-| 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive |
+| 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive → mots qui se ressemblent (poule / boule) → petites phrases |
 | 📅 Les jours et les saisons | GS, CP | jours de la semaine, hier et demain, saisons, mois | réciter la semaine, reconnaître une saison → jour d'après → hier et demain, ordre des saisons → dans deux jours, mois |
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
 | 🤲 Donne-moi ! | MS, GS, CP | préparer une quantité demandée | jusqu'à 5, Pilou compte aussi → jusqu'à 10 → nombre à lire ou doigts à regarder → à l'oreille, de 11 à 19 |
@@ -61,7 +61,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🔷 La chasse aux formes | GS, CP | reconnaître carré, rectangle, triangle et disque, même tournés | une forme parmi 4 → toutes les mêmes parmi 8 → parmi 12 avec losanges et ovales → devinettes (« j'ai 3 côtés ») |
 | 🧭 Le chemin de Pilou | GS, CP | gauche, droite, haut, bas ; coder et suivre un déplacement | flèches en direct → préparer les flèches puis lancer → avec des arbres à contourner → trouver la case d'arrivée |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… → ABAC, ABCD → symbole caché au milieu |
-| 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 → 20 → 24 → 30 cartes, avec un compteur de coups |
+| 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 → 20 → 24 → 30 cartes, avec un compteur de coups et un record par nombre de cartes |
 
 **🗺️ La carte** : jusqu'à 9 jeux (TPS, PS), ils sont tous affichés. Au-delà (MS, GS, CP), ils sont rangés par thème
 (`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.

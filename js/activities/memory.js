@@ -1,7 +1,9 @@
 import { ANIMALS, OBJECTS } from '../data.js';
 import { el, sample, shuffle, sleep } from '../ui.js';
+import { activityState, save } from '../storage.js';
 
-const PAIRS = [2, 3, 4, 6, 8, 10, 12, 15];
+/** Nombre de paires de chaque niveau. */
+export const PAIRS = [2, 3, 4, 6, 8, 10, 12, 15];
 
 /** Choisit le nombre de colonnes qui donne les plus grandes cartes dans la place disponible. */
 function fit(grid, n) {
@@ -22,7 +24,7 @@ function fit(grid, n) {
   grid.style.setProperty('--gap', `${gap}px`);
 }
 
-export default {
+const memory = {
   id: 'memory',
   title: 'Memory',
   emoji: '🃏',
@@ -43,8 +45,13 @@ export default {
       let found = 0;
       let mistakes = 0;
       let moves = 0; // un coup = deux cartes retournées
+      // Le record (le moins de coups) est gardé pour chaque nombre de cartes.
+      const records = (activityState(ctx.profile, memory).best ??= {});
       const counter = el('div', { class: 'moves' });
-      const showMoves = () => { counter.textContent = `👆 ${moves} coup${moves > 1 ? 's' : ''}`; };
+      const showMoves = () => {
+        const best = records[deck.length];
+        counter.replaceChildren(`👆 ${moves} coup${moves > 1 ? 's' : ''}`, best ? el('span', { class: 'best' }, `🏆 ${best}`) : '');
+      };
       showMoves();
 
       const ask = () => ctx.say('Retourne les cartes et trouve les paires !');
@@ -69,9 +76,16 @@ export default {
               ctx.sfx.good();
               found++;
               if (found === pairs) {
+                const previous = records[deck.length];
+                const beaten = previous && moves < previous;
+                if (!previous || beaten) {
+                  records[deck.length] = moves;
+                  save();
+                  showMoves();
+                }
                 await ctx.say(item.name);
                 await sleep(300);
-                await ctx.praise('Tu as trouvé toutes les paires !', `En ${moves} coups !`);
+                await ctx.praise('Tu as trouvé toutes les paires !', `En ${moves} coups !`, beaten && 'Nouveau record !');
                 // Les premiers retournements sont forcément au hasard : on tolère une erreur par paire, plus une
                 // (et un peu plus au-delà de 16 cartes).
                 resolve({ firstTry: mistakes <= (pairs > 8 ? pairs * 1.5 : pairs + 1) });
@@ -100,3 +114,5 @@ export default {
     });
   },
 };
+
+export default memory;

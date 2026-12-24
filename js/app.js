@@ -4,6 +4,7 @@ import { canRecord, startRecording, cleanUp, saveRecording, deleteRecording } fr
 import { sfx } from './sound.js';
 import { el, pick, randInt, confetti, animate } from './ui.js';
 import { ACTIVITIES, THEMES, themeOf } from './activities/index.js';
+import { PAIRS } from './activities/memory.js';
 import parcours from './activities/parcours.js';
 import { runSession, PRAISE, RETRY } from './runner.js';
 import { STICKERS, TROPHIES, AVATARS, GRADES, DEFAULT_DAILY_LIMIT, LETTER_SOUNDS } from './data.js';
@@ -342,8 +343,32 @@ function stats(p) {
             class: 'btn small',
             onClick: () => { delete p.activities[a.id]; save(); stats(p); },
           }, 'Réinitialiser')));
-      })))));
+      }))),
+    memoryRecords(p)));
   save(); // activityState peut avoir créé des entrées
+}
+
+/** Les records du memory, un par nombre de cartes. On peut les corriger à la main. */
+function memoryRecords(p) {
+  const a = ACTIVITIES.find(x => x.id === 'memory');
+  const best = (activityState(p, a).best ??= {});
+  return el('div', {},
+    el('h3', {}, '🏆 Records du memory'),
+    el('p', { class: 'note' }, 'Le plus petit nombre de coups pour chaque nombre de cartes. Vide : pas encore de record.'),
+    el('div', { class: 'records' }, PAIRS.map(pairs => {
+      const cards = pairs * 2;
+      return el('label', {}, `${cards} cartes`, el('input', {
+        type: 'number',
+        min: String(pairs),
+        value: best[cards] ? String(best[cards]) : '',
+        onChange: e => {
+          const n = Math.floor(Number(e.target.value));
+          if (n >= pairs) best[cards] = n; else delete best[cards]; // impossible en moins d'un coup par paire
+          e.target.value = best[cards] ?? '';
+          save();
+        },
+      }));
+    })));
 }
 
 function voiceSection() {
@@ -376,7 +401,7 @@ const COMMON_PHRASES = [
   ...PRAISE, ...RETRY,
   'Bravo ! Ça devient plus difficile !', 'Et tu passes au niveau supérieur !', 'Regarde bien !',
   'Touche les animaux pour les entendre !', 'Tu as écouté tous les animaux !',
-  'Retourne les cartes et trouve les paires !', 'Tu as trouvé toutes les paires !',
+  'Retourne les cartes et trouve les paires !', 'Tu as trouvé toutes les paires !', 'Nouveau record !',
   "Qu'est-ce qui vient après ?", 'Lis le mot et touche la bonne image !',
   'Pilou est fatigué. On rejoue demain !',
   ...Object.values(LETTER_SOUNDS).map(s => s.son),

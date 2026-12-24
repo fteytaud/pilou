@@ -153,6 +153,9 @@ export const SYLLABLE_WORDS = [
   { w: 'avocat', e: '🥑', s: ['a', 'veau', 'cas'] },
   { w: 'hérisson', e: '🦔', s: ['é', 'riz', 'son'] },
   { w: 'kimono', e: '👘', s: ['qui', 'mot', 'nos'] },
+  { w: 'coquillage', e: '🐚', s: ['coq', 'qui', 'yage'] },
+  { w: 'ambulance', e: '🚑', s: ['an', 'bu', 'lance'] },
+  { w: 'trottinette', e: '🛴', s: ['trot', 'ti', 'nette'] },
 
   { w: 'ordinateur', e: '💻', s: ['or', 'dit', 'na', 'teur'] },
   { w: 'hélicoptère', e: '🚁', s: ['é', 'lit', 'cop', 'terre'] },
@@ -161,7 +164,16 @@ export const SYLLABLE_WORDS = [
   { w: 'rhinocéros', e: '🦏', s: ['riz', 'nos', 'ses', 'rosse'] },
   { w: 'locomotive', e: '🚂', s: ['lot', 'co', 'mot', 'tive'] },
   { w: 'hippopotame', e: '🦛', s: ['y', 'pot', 'pot', 'tame'] },
+  { w: 'extraterrestre', e: '👽', s: ['ex', 'tra', 'terre', 'restre'] },
+  { w: 'accordéon', e: '🪗', s: ['a', 'corps', 'dé', 'on'] },
+  { w: 'tyrannosaure', e: '🦖', s: ['tir', 'rat', 'nos', 'sort'] },
 ];
+
+// Images que l'enfant peut nommer seul sans hésiter (pas de « crocodile » pour alligator, ni de « télé »).
+export const CLEAR_WORDS = new Set(['lapin', 'cochon', 'maison', 'bateau', 'ballon', 'mouton', 'poisson', 'citron', 'robot', 'sapin',
+  'chapeau', 'vélo', 'canard', 'cadeau', 'tortue', 'moto', 'panda', 'papillon', 'chocolat', 'escargot', 'ananas', 'dinosaure',
+  'kangourou', 'parapluie', 'éléphant', 'pantalon', 'perroquet', 'coccinelle', 'champignon', 'hérisson', 'ambulance', 'trottinette',
+  'ordinateur', 'hélicoptère', 'rhinocéros', 'hippopotame', 'extraterrestre']);
 
 // Mots regroupés par son initial (attaque).
 export const INITIAL_SOUNDS = [
@@ -341,6 +353,27 @@ export const READ_WORDS = [
    ['chaussette', '🧦'], ['téléphone', '📱'], ['coccinelle', '🐞'], ['hérisson', '🦔'], ['écureuil', '🐿️'], ['parachute', '🪂'],
    ['trompette', '🎺'], ['tournesol', '🌻'], ['arc-en-ciel', '🌈']],
 ].map(list => list.map(([w, e]) => ({ w, e })));
+
+// Lire, niveau 6 : l'image, le mot juste, et deux mots qui lui ressemblent.
+export const LOOKALIKES = [
+  ['🐔', 'poule', 'boule', 'foule'], ['🎈', 'ballon', 'balcon', 'bâton'], ['🐑', 'mouton', 'bouton', 'menton'],
+  ['🐰', 'lapin', 'sapin', 'patin'], ['🎄', 'sapin', 'lapin', 'satin'], ['🐟', 'poisson', 'poison', 'boisson'],
+  ['⛵', 'bateau', 'râteau', 'gâteau'], ['🎂', 'gâteau', 'râteau', 'bateau'], ['🏰', 'château', 'chapeau', 'chameau'],
+  ['🎩', 'chapeau', 'château', 'chameau'], ['🌙', 'lune', 'dune', 'lame'], ['🦷', 'dent', 'gant', 'vent'], ['🧤', 'gant', 'dent', 'gland'],
+  ['🍞', 'pain', 'bain', 'main'], ['✋', 'main', 'pain', 'nain'], ['🪰', 'mouche', 'bouche', 'louche'], ['👄', 'bouche', 'mouche', 'douche'],
+  ['🚿', 'douche', 'bouche', 'louche'], ['🍐', 'poire', 'foire', 'noire'], ['🤴', 'roi', 'loi', 'toi'], ['🔥', 'feu', 'jeu', 'peu'],
+  ['🐄', 'vache', 'tache', 'hache'], ['🎁', 'cadeau', 'radeau', 'rideau'], ['🚚', 'camion', 'champion', 'lampion'],
+].map(([e, w, ...others]) => ({ e, w, others }));
+
+// Lire, niveau 7 : « Le lapin mange une carotte. » On combine un animal et un objet.
+export const PHRASES = {
+  who: [['Le chat', '🐱'], ['Le chien', '🐶'], ['Le lapin', '🐰'], ['La poule', '🐔'], ['Le mouton', '🐑'], ['Le cochon', '🐷'],
+    ['Le singe', '🐒'], ['La vache', '🐄'], ['Le loup', '🐺'], ['Le lion', '🦁']],
+  what: [
+    ['mange', [['une banane', '🍌'], ['une tomate', '🍅'], ['une pomme', '🍎'], ['une carotte', '🥕'], ['du pain', '🍞'], ['un gâteau', '🎂'], ['une fraise', '🍓']]],
+    ['a', [['un ballon', '🎈'], ['un chapeau', '🎩'], ['un vélo', '🚲'], ['un cadeau', '🎁'], ['un tambour', '🥁'], ['une moto', '🏍️']]],
+  ],
+};
 
 // Mots regroupés par rime (son final).
 export const RHYMES = [
