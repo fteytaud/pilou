@@ -52,6 +52,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🤲 Donne-moi ! | MS, GS, CP | préparer une quantité demandée | jusqu'à 5, Pilou compte aussi → jusqu'à 10 → nombre à lire ou doigts à regarder → à l'oreille, de 11 à 19 |
 | ⚖️ Plus ou moins ? | MS, GS, CP | comparer deux quantités, sans se fier à la place qu'elles prennent | plus (écart net) → plus ou moins, jusqu'à 10 → avec « autant » → nombres écrits jusqu'à 20 |
 | ⚔️ La bataille | MS, GS, CP | comparer deux nombres, en jouant contre Pilou | cartes de 1 à 5 → 1 à 10 → sans les points → jusqu'à 20 → additionner deux cartes |
+| 🦢 Le jeu de l'oie | MS, GS, CP | avancer d'un nombre de cases sans recompter la case de départ (contre Pilou) | 20 cases, une par une → 30, toucher la case d'arrivée → 40, avec ponts et puits → 50, avec deux dés |
 | 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 → 50 → 100 |
 | 🚀 La fusée | GS, CP | compter à rebours, jusqu'au décollage | de 5 à 1 → de 10 à 1 → nombre caché → jusqu'à 20 → jusqu'à 40 |
 | 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 → 60 → 100 |
@@ -70,11 +71,11 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 (`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.
 
 **🚀 Le parcours** (bouton en haut de la carte) : 4 jeux tirés au hasard parmi ceux de la classe de l'enfant, 2 questions chacun,
-en alternant langage et maths (sans l'imagier, le memory, les 7 familles ni la bataille). Chaque jeu garde et fait évoluer son propre niveau.
+en alternant langage et maths (sans l'imagier, le memory, les 7 familles, la bataille ni le jeu de l'oie). Chaque jeu garde et fait évoluer son propre niveau.
 
-**Séance** : 5 questions (une partie pour le memory, les 7 familles et la bataille, moins de questions pour l'imagier), puis un autocollant pour l'album.
+**Séance** : 5 questions (une partie pour le memory, les 7 familles, la bataille et le jeu de l'oie, moins de questions pour l'imagier), puis un autocollant pour l'album.
 Quand l'album est complet (48 autocollants), l'enfant gagne un trophée et un nouvel album commence ; ses niveaux et ses progrès ne changent pas.
-**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory, les 7 familles et la bataille), −1 après 2 difficultés d'affilée.
+**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory, les 7 familles, la bataille et le jeu de l'oie), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.
 On peut aussi le régler à la main dans *Espace parents → Progrès*.
 **Limite quotidienne** : réglable par enfant (Pilou « va dormir » quand elle est atteinte).

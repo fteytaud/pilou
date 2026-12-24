@@ -21,6 +21,7 @@ import plusMoins from './plus-moins.js';
 import fusee from './fusee.js';
 import nombres from './nombres.js';
 import bataille from './bataille.js';
+import oie from './oie.js';
 import comptine from './comptine.js';
 import dixEt from './dix-et.js';
 import manque from './manque.js';
@@ -38,7 +39,7 @@ import familles from './familles.js';
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
   syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, construire, joursSaisons,
-  compter, donne, plusMoins, bataille, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites,
+  compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites,
   memory, familles,
 ];
 
@@ -46,7 +47,7 @@ export const ACTIVITIES = [
 // Un jeu oublié ici se retrouve dans le dernier thème.
 export const THEMES = [
   { title: 'Les lettres et les sons', emoji: '📚', color: '#5e35b1', games: [syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, construire] },
-  { title: 'Compter et comparer', emoji: '🎲', color: '#1565c0', games: [petitsNombres, compter, donne, plusMoins, bataille, comptine, fusee, nombres, dixEt] },
+  { title: 'Compter et comparer', emoji: '🎲', color: '#1565c0', games: [petitsNombres, compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt] },
   { title: 'Les calculs', emoji: '🧮', color: '#c62828', games: [manque, additions, problemes] },
   { title: "Les formes et l'espace", emoji: '📐', color: '#2e7d32', games: [formes, ombres, grandPetit, rang, chasseFormes, chemin] },
   { title: 'Découvrir et jouer', emoji: '🌍', color: '#b45309', games: [imagier, ouest, couleurs, joursSaisons, suites, memory, familles] },

@@ -41,7 +41,7 @@ const PIPS = {
 
 // Le dé ne montre que les points qu'on a (pas de place vide à compter) : les points ajoutés
 // en touchant le dé sont orange, et la face se réorganise (3 points + 1 = la face du 4).
-function dieSVG(states) {
+export function dieSVG(states) {
   const dots = PIPS[states.length].map(([x, y], i) =>
     `<circle cx="${x}" cy="${y}" r="9" fill="${states[i] === 'added' ? '#ef6c00' : '#3b2f5c'}"/>`).join('');
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="18" fill="#fff" stroke="#3b2f5c" stroke-width="4"/>${dots}</svg>`;
