@@ -12,13 +12,14 @@ const FAMILIES = [
   { name: 'Renard', e: '🦊', color: '#ef6c00' },
   { name: 'Pingouin', e: '🐧', color: '#0288d1' },
 ];
+// Pour bien les distinguer : les enfants sont plus petits, et chacun a son objet.
 const MEMBERS = [
-  { name: 'le père', e: '👨' },
-  { name: 'la mère', e: '👩' },
-  { name: 'le fils', e: '👦' },
-  { name: 'la fille', e: '👧' },
-  { name: 'le grand-père', e: '👴' },
-  { name: 'la grand-mère', e: '👵' },
+  { name: 'le père', e: '🧔', badge: '👔' },
+  { name: 'la mère', e: '👩‍🦰', badge: '👜' },
+  { name: 'le fils', e: '👦', badge: '⚽', small: true },
+  { name: 'la fille', e: '👧', badge: '🎀', small: true },
+  { name: 'le grand-père', e: '👴', badge: '🎩' },
+  { name: 'la grand-mère', e: '👵', badge: '🧶' },
 ];
 
 // Nombre de familles (impair : pas d'égalité), de cartes par famille, de cartes au départ,
@@ -31,6 +32,7 @@ const LEVELS = [
 ];
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
+const face = m => el('span', { class: `fam-face${m.small ? ' small' : ''}` }, el('span', {}, m.e), el('i', {}, m.badge));
 const fams = n => `${n} famille${n > 1 ? 's' : ''}`;
 
 async function game(ctx) {
@@ -80,13 +82,13 @@ async function game(ctx) {
             'data-card': String(all.indexOf(c)),
             'aria-label': `${cap(m.name)}, famille ${f.name}${mine ? '' : ' (manque)'}`,
             onClick: () => onSlot?.(c),
-          }, m.e);
+          }, face(m));
         }))));
   }
 
   function show(c, owlAsks) {
     bubble.style.setProperty('--fam', c.f.color);
-    bubble.replaceChildren(el('span', {}, owlAsks ? '🦉' : ctx.profile.avatar ?? '🙂'), el('span', { class: 'fam-card' }, c.f.e, c.m.e), el('b', {}, '?'));
+    bubble.replaceChildren(el('span', {}, owlAsks ? '🦉' : ctx.profile.avatar ?? '🙂'), el('span', { class: 'fam-card' }, c.f.e, face(c.m)), el('b', {}, '?'));
   }
 
   // ---------- Règles ----------
@@ -151,7 +153,7 @@ async function game(ctx) {
       onSlot = card => {
         if (me.has(card)) {
           animate(slotOf(card), 'shake');
-          ctx.say('Celle-là, tu l’as déjà ! Touche une carte qui te manque.');
+          ctx.say(`Ça, c'est ${card.m.name}, tu l'as déjà ! Touche une carte qui te manque.`);
           return;
         }
         onSlot = null;

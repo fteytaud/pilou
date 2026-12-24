@@ -622,6 +622,12 @@ details.note summary { cursor: pointer; }
 .fam-pile.go { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
 .fam-bubble { --fam: var(--accent); display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; font-size: clamp(30px, 6vmin, 44px); font-weight: 900; }
 .fam-card { background: var(--card); border: 5px solid var(--fam); border-radius: 18px; padding: 4px 12px; white-space: nowrap; box-shadow: var(--shadow); }
+.fam-card { display: flex; align-items: center; gap: 10px; }
+.fam-card .fam-face { font-size: 1.35em; }
+.fam-face { position: relative; display: grid; place-items: center; width: 1.45em; height: 1.45em; line-height: 1; }
+.fam-face > span { transform: translate(-.12em, -.08em); }
+.fam-face.small > span { transform: translate(-.2em, .08em) scale(.74); }
+.fam-face > i { position: absolute; right: 0; bottom: 0; font-size: .58em; font-style: normal; }
 .fam-no { padding: 12px clamp(14px, 3vw, 22px); font-size: clamp(19px, 4vmin, 28px); white-space: nowrap; }
 .fam-no.hint, .fam-slot.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
 .fam-board { display: flex; flex-direction: column; gap: 6px; }
