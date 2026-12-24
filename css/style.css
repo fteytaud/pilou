@@ -725,6 +725,21 @@ details.note summary { cursor: pointer; }
 .oie-cell.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); z-index: 3; }
 .oie-cell.shake { animation: shake .4s; }
 
+/* Le memory des nombres */
+.mcard .front b { font-size: calc(var(--size) * .58); line-height: 1; font-weight: 900; color: var(--accent); }
+.mcard .front b.sum { font-size: calc(var(--size) * .36); white-space: nowrap; }
+.mn-hands { display: flex; justify-content: center; width: 94%; }
+.mn-hands svg { flex: 0 1 60%; min-width: 0; }
+.mn-hands svg + svg { transform: scaleX(-1); }
+.mn-frames { display: grid; gap: calc(var(--size) * .06); width: 82%; }
+.mn-frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--size) * .025); }
+.mn-frame i { aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(59, 47, 92, .3); }
+.mn-frame i.on { background: #ef6c00; border-color: #ef6c00; }
+.mn-frame.ten i.on { background: #1e88e5; border-color: #1e88e5; }
+.mn-both { display: grid; justify-items: center; gap: calc(var(--size) * .05); width: 100%; }
+.mcard .front .mn-both b { font-size: calc(var(--size) * .44); }
+.mn-both .mn-frames { width: 66%; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
