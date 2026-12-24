@@ -66,6 +66,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🔷 La chasse aux formes | GS, CP | reconnaître carré, rectangle, triangle et disque, même tournés | une forme parmi 4 → toutes les mêmes parmi 8 → parmi 12 avec losanges et ovales → devinettes (« j'ai 3 côtés ») |
 | 🧭 Le chemin de Pilou | GS, CP | gauche, droite, haut, bas ; coder et suivre un déplacement | flèches en direct → préparer les flèches puis lancer → avec des arbres à contourner → trouver la case d'arrivée |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… → ABAC, ABCD → symbole caché au milieu |
+| 🔍 L'intrus | MS, GS, CP | classer, trouver ce que des images ont en commun, comparer des sons | catégories très différentes → plus variées → proches (fruits / légumes, ferme / sauvages) → premier son → rime |
 | 🧠 Le sudoku d'images | MS, GS, CP | logique : jamais deux fois la même image sur une ligne, une colonne ou dans un bloc | 3 × 3, Pilou choisit la case → 4 × 4, 4 cases vides → 7 → 10 → 6 × 6, 12 cases vides → 18 |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 → 20 → 24 → 30 cartes, avec un compteur de coups et un record par nombre de cartes |
 | 👨‍👩‍👧‍👦 Les 7 familles | GS, CP | écouter, mémoriser qui a quoi, attendre son tour (contre Pilou) | 3 familles de 4 cartes → 5 de 4 → 5 de 6 → 7 de 6 (le vrai jeu, 42 cartes) ; Pilou retient de mieux en mieux |

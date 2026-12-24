@@ -369,6 +369,39 @@ export const BUILD_WORDS = Object.fromEntries(Object.entries({
     ['mouche', '🪰'], ['lion', '🦁'], ['camion', '🚚'], ['avion', '✈️'], ['savon', '🧼'], ['citron', '🍋'], ['tortue', '🐢'], ['girafe', '🦒']],
 }).map(([k, list]) => [k, list.map(([w, e]) => ({ w, e }))]));
 
+// L'intrus. `say` complète « Les autres… ». Les paires se jouent dans les deux sens :
+// n'associer que des groupes sans image qui pourrait aller dans les deux.
+export const INTRUS = {
+  groups: Object.fromEntries(Object.entries({
+    animaux: ['sont des animaux', [['le chien', '🐶'], ['le chat', '🐱'], ['le lapin', '🐰'], ['la vache', '🐄'], ['le lion', '🦁'], ['la grenouille', '🐸'], ['le singe', '🐒'], ['le cochon', '🐷']]],
+    fruits: ['sont des fruits', [['la pomme', '🍎'], ['la banane', '🍌'], ['la fraise', '🍓'], ['le raisin', '🍇'], ["l'orange", '🍊'], ['la poire', '🍐'], ['la cerise', '🍒'], ["l'ananas", '🍍']]],
+    legumes: ['sont des légumes', [['la carotte', '🥕'], ['le brocoli', '🥦'], ['le maïs', '🌽'], ['la salade', '🥬'], ['la pomme de terre', '🥔']]],
+    vehicules: ['sont des véhicules', [['la voiture', '🚗'], ['le bus', '🚌'], ['le train', '🚆'], ['le camion', '🚚'], ['le tracteur', '🚜'], ['le vélo', '🚲'], ["l'avion", '✈️']]],
+    vetements: ['sont des vêtements', [['le pantalon', '👖'], ['la robe', '👗'], ['le tee-shirt', '👕'], ['la chaussette', '🧦'], ['le manteau', '🧥'], ['la casquette', '🧢']]],
+    instruments: ['font de la musique', [['la guitare', '🎸'], ['le tambour', '🥁'], ['la trompette', '🎺'], ['le violon', '🎻'], ['le piano', '🎹']]],
+    sucreries: ['sont des desserts et des bonbons', [['le gâteau', '🎂'], ['la glace', '🍦'], ['le bonbon', '🍬'], ['le chocolat', '🍫'], ['la sucette', '🍭'], ['le biscuit', '🍪']]],
+    plantes: ['sont des plantes', [['la tulipe', '🌷'], ['le tournesol', '🌻'], ['la rose', '🌹'], ['le cactus', '🌵'], ["l'arbre", '🌳']]],
+    ballons: ['servent à faire du sport', [['le ballon de foot', '⚽'], ['le ballon de basket', '🏀'], ['la balle de tennis', '🎾'], ['le ballon de rugby', '🏉']]],
+    ferme: ['sont des animaux de la ferme', [['la vache', '🐄'], ['le cochon', '🐷'], ['la poule', '🐔'], ['le mouton', '🐑'], ['la chèvre', '🐐'], ['le cheval', '🐴']]],
+    sauvages: ['sont des animaux sauvages', [['le lion', '🦁'], ["l'éléphant", '🐘'], ['la girafe', '🦒'], ['le zèbre', '🦓'], ['le tigre', '🐯'], ['le rhinocéros', '🦏']]],
+    mer: ['vivent dans la mer', [['le poisson', '🐟'], ['la baleine', '🐳'], ['la pieuvre', '🐙'], ['le requin', '🦈'], ['le dauphin', '🐬'], ['le crabe', '🦀']]],
+    oiseaux: ['sont des oiseaux', [['le canard', '🦆'], ["l'aigle", '🦅'], ['le hibou', '🦉'], ['le perroquet', '🦜'], ['la poule', '🐔'], ['le pingouin', '🐧']]],
+    pattes: ['ont quatre pattes', [['le chien', '🐕'], ['le chat', '🐈'], ['le lapin', '🐇'], ['la vache', '🐄'], ["l'éléphant", '🐘'], ['le cheval', '🐎']]],
+    insectes: ['sont des insectes', [["l'abeille", '🐝'], ['la coccinelle', '🐞'], ['le papillon', '🦋'], ['la fourmi', '🐜']]],
+    roulent: ['roulent sur la route', [['la voiture', '🚗'], ['le bus', '🚌'], ['le camion', '🚚'], ['la moto', '🏍️'], ['le vélo', '🚲']]],
+    volent: ['volent dans le ciel', [["l'avion", '✈️'], ["l'hélicoptère", '🚁'], ['la fusée', '🚀'], ['le cerf-volant', '🪁']]],
+    flottent: ["vont sur l'eau", [['le voilier', '⛵'], ['le bateau à moteur', '🚤'], ['le paquebot', '🚢'], ['le canoë', '🛶']]],
+    hiver: ["vont avec l'hiver", [['le bonhomme de neige', '⛄'], ["l'écharpe", '🧣'], ['les gants', '🧤'], ['les skis', '🎿'], ['la luge', '🛷']]],
+    ete: ["vont avec l'été", [['la plage', '🏖️'], ['les lunettes de soleil', '🕶️'], ['le maillot de bain', '🩱'], ['la glace', '🍦'], ['le soleil', '☀️']]],
+    boissons: ['se boivent', [['le lait', '🥛'], ['le jus', '🧃'], ['le café', '☕'], ['le thé', '🍵']]],
+  }).map(([k, [say, items]]) => [k, { say, items: items.map(([name, e]) => ({ name, e })) }])),
+  easy: [['animaux', 'vehicules'], ['animaux', 'fruits'], ['animaux', 'vetements'], ['fruits', 'vehicules'], ['vetements', 'vehicules'], ['vetements', 'fruits']],
+  normal: [['instruments', 'vehicules'], ['instruments', 'ballons'], ['instruments', 'animaux'], ['sucreries', 'vetements'], ['sucreries', 'plantes'], ['sucreries', 'fruits'],
+    ['plantes', 'animaux'], ['plantes', 'vetements'], ['ballons', 'fruits'], ['ballons', 'vetements'], ['legumes', 'vetements'], ['legumes', 'sucreries'], ['boissons', 'fruits']],
+  hard: [['fruits', 'legumes'], ['ferme', 'sauvages'], ['ferme', 'mer'], ['oiseaux', 'pattes'], ['insectes', 'pattes'], ['insectes', 'oiseaux'], ['roulent', 'volent'],
+    ['roulent', 'flottent'], ['volent', 'flottent'], ['hiver', 'ete'], ['boissons', 'sucreries']],
+};
+
 // Lire, niveau 6 : l'image, le mot juste, et deux mots qui lui ressemblent.
 export const LOOKALIKES = [
   ['🐔', 'poule', 'boule', 'foule'], ['🎈', 'ballon', 'balcon', 'bâton'], ['🐑', 'mouton', 'bouton', 'menton'],
