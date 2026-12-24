@@ -610,6 +610,37 @@ details.note summary { cursor: pointer; }
   .model ~ .choices .card, .model-card ~ .choices .card { width: 112px; }
 }
 
+/* Les 7 familles : une ligne par famille, une place par carte. */
+.fam { --slot: min(84px, calc((100vw - 32px) / (var(--members) + 1) - 8px), calc((100dvh - 290px) / var(--rows) - 14px)); display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.fam-top { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vmin, 28px); width: 100%; }
+.fam-player { flex: 1; max-width: 240px; min-height: 52px; background: var(--card); border-radius: 20px; padding: 4px 10px; text-align: center; box-shadow: var(--shadow); font-size: 22px; line-height: 1.2; }
+.fam-won { display: block; min-height: 24px; font-size: 18px; }
+.fam-pile { position: relative; flex: none; width: 58px; height: 74px; border-radius: 12px; background: var(--accent); color: #fff; box-shadow: var(--shadow); }
+.fam-pile span { display: none; }
+.fam-pile b { font-size: 26px; }
+.fam-pile.empty { opacity: .3; }
+.fam-pile.go { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
+.fam-bubble { --fam: var(--accent); display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; font-size: clamp(30px, 6vmin, 44px); font-weight: 900; }
+.fam-card { background: var(--card); border: 5px solid var(--fam); border-radius: 18px; padding: 4px 12px; white-space: nowrap; box-shadow: var(--shadow); }
+.fam-no { padding: 12px clamp(14px, 3vw, 22px); font-size: clamp(19px, 4vmin, 28px); white-space: nowrap; }
+.fam-no.hint, .fam-slot.hint { animation: pulse 1s ease-in-out infinite; outline: 5px dashed var(--gold); }
+.fam-board { display: flex; flex-direction: column; gap: 6px; }
+.fam-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 18px; background: var(--fam); }
+.fam-animal { width: var(--slot); text-align: center; font-size: calc(var(--slot) * .72); line-height: 1; }
+.fam-slot { display: grid; place-items: center; width: var(--slot); height: var(--slot); border-radius: 12px; border: 3px dashed rgba(255, 255, 255, .75); background: rgba(255, 255, 255, .4); font-size: calc(var(--slot) * .62); line-height: 1; padding: 0; color: rgba(0, 0, 0, .6); }
+.fam-slot.mine { background: var(--card); border: 0; color: inherit; box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
+.fam-slot:not(.mine):not(.picked) { filter: grayscale(1); }
+.fam-board.asking .fam-slot:not(.mine) { border-color: #fff; border-style: solid; }
+.fam-slot.picked { outline: 5px solid var(--gold); }
+.fam-slot.new { animation: pop .5s; outline: 5px solid var(--gold); }
+.fam-slot.shake { animation: shake .4s; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .fam { --slot: min(64px, calc((50vw - 26px) / (var(--members) + 1) - 8px), max(32px, calc((100dvh - 200px) / var(--half) - 14px))); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .fam-board { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; }
+  .fam-pile { height: 56px; }
+  .fam-bubble { min-height: 60px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

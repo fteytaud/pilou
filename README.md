@@ -62,16 +62,17 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🧭 Le chemin de Pilou | GS, CP | gauche, droite, haut, bas ; coder et suivre un déplacement | flèches en direct → préparer les flèches puis lancer → avec des arbres à contourner → trouver la case d'arrivée |
 | 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… → ABAC, ABCD → symbole caché au milieu |
 | 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 → 20 → 24 → 30 cartes, avec un compteur de coups et un record par nombre de cartes |
+| 👨‍👩‍👧‍👦 Les 7 familles | GS, CP | écouter, mémoriser qui a quoi, attendre son tour (contre Pilou) | 3 familles de 4 cartes → 5 de 4 → 5 de 6 → 7 de 6 (le vrai jeu, 42 cartes) ; Pilou retient de mieux en mieux |
 
 **🗺️ La carte** : jusqu'à 9 jeux (TPS, PS), ils sont tous affichés. Au-delà (MS, GS, CP), ils sont rangés par thème
 (`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.
 
 **🚀 Le parcours** (bouton en haut de la carte) : 4 jeux tirés au hasard parmi ceux de la classe de l'enfant, 2 questions chacun,
-en alternant langage et maths (sans l'imagier ni le memory). Chaque jeu garde et fait évoluer son propre niveau.
+en alternant langage et maths (sans l'imagier, le memory ni les 7 familles). Chaque jeu garde et fait évoluer son propre niveau.
 
-**Séance** : 5 questions (moins pour l'imagier et le memory), puis un autocollant pour l'album.
+**Séance** : 5 questions (moins pour l'imagier, le memory et les 7 familles), puis un autocollant pour l'album.
 Quand l'album est complet (48 autocollants), l'enfant gagne un trophée et un nouvel album commence ; ses niveaux et ses progrès ne changent pas.
-**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory), −1 après 2 difficultés d'affilée.
+**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (1 partie réussie pour le memory et les 7 familles), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.
 On peut aussi le régler à la main dans *Espace parents → Progrès*.
 **Limite quotidienne** : réglable par enfant (Pilou « va dormir » quand elle est atteinte).

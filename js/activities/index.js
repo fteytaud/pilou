@@ -29,6 +29,7 @@ import chasseFormes from './chasse-formes.js';
 import chemin from './chemin.js';
 import suites from './suites.js';
 import memory from './memory.js';
+import familles from './familles.js';
 
 // Pour ajouter une activité : créer un fichier sur le modèle des autres, l'ajouter ici et dans sw.js.
 // L'ordre est celui de la carte (et de chaque thème).
@@ -36,7 +37,7 @@ export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
   syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, joursSaisons,
   compter, donne, plusMoins, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites,
-  memory,
+  memory, familles,
 ];
 
 // Les thèmes de la carte, pour les classes qui ont beaucoup de jeux.
@@ -46,6 +47,6 @@ export const THEMES = [
   { title: 'Compter et comparer', emoji: '🎲', color: '#1565c0', games: [petitsNombres, compter, donne, plusMoins, comptine, fusee, nombres, dixEt] },
   { title: 'Les calculs', emoji: '🧮', color: '#c62828', games: [manque, additions, problemes] },
   { title: "Les formes et l'espace", emoji: '📐', color: '#2e7d32', games: [formes, ombres, grandPetit, rang, chasseFormes, chemin] },
-  { title: 'Découvrir et jouer', emoji: '🌍', color: '#b45309', games: [imagier, ouest, couleurs, joursSaisons, suites, memory] },
+  { title: 'Découvrir et jouer', emoji: '🌍', color: '#b45309', games: [imagier, ouest, couleurs, joursSaisons, suites, memory, familles] },
 ];
 export const themeOf = a => THEMES.find(t => t.games.includes(a)) ?? THEMES.at(-1);
