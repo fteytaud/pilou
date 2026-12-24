@@ -46,6 +46,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🗣️ Le son des lettres | GS, CP | le son que fait une lettre, et pas son nom (s fait « sss ») | voyelles et s, f, m, r, l → avec v, z, j, n, e → première lettre d'un mot → de la lettre à l'image |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive → mots qui se ressemblent (poule / boule) → petites phrases |
+| 🧩 Le mot à construire | GS, CP | écrire un mot en remettant ses lettres dans l'ordre | recopier en majuscules → en minuscules → en lettres attachées → sans modèle (moto, vélo) → mots plus longs, avec 2 lettres en trop |
 | 📅 Les jours et les saisons | GS, CP | jours de la semaine, hier et demain, saisons, mois | réciter la semaine, reconnaître une saison → jour d'après → hier et demain, ordre des saisons → dans deux jours, mois |
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
 | 🤲 Donne-moi ! | MS, GS, CP | préparer une quantité demandée | jusqu'à 5, Pilou compte aussi → jusqu'à 10 → nombre à lire ou doigts à regarder → à l'oreille, de 11 à 19 |

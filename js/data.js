@@ -354,6 +354,21 @@ export const READ_WORDS = [
    ['trompette', '🎺'], ['tournesol', '🌻'], ['arc-en-ciel', '🌈']],
 ].map(list => list.map(([w, e]) => ({ w, e })));
 
+// Le mot à construire. short : sans accent, pour les majuscules ; copy : à recopier ;
+// heard : toutes les lettres s'entendent ; long : e muet et sons à deux lettres (ou, on, in, ch…).
+export const BUILD_WORDS = Object.fromEntries(Object.entries({
+  short: [['lit', '🛏️'], ['lune', '🌙'], ['lama', '🦙'], ['robe', '👗'], ['moto', '🏍️'], ['rat', '🐀'], ['bol', '🥣'], ['judo', '🥋'],
+    ['kiwi', '🥝'], ['roi', '🤴'], ['loup', '🐺'], ['chat', '🐱'], ['bus', '🚌'], ['sac', '🎒'], ['feu', '🔥'], ['lion', '🦁']],
+  copy: [['vélo', '🚲'], ['lune', '🌙'], ['tomate', '🍅'], ['salade', '🥗'], ['radio', '📻'], ['bébé', '👶'], ['café', '☕'],
+    ['tulipe', '🌷'], ['pirate', '🏴‍☠️'], ['banane', '🍌'], ['sapin', '🎄'], ['lapin', '🐰'], ['poule', '🐔'], ['mouton', '🐑'],
+    ['chien', '🐶'], ['vache', '🐄'], ['fusée', '🚀'], ['pomme', '🍎']],
+  heard: [['lama', '🦙'], ['moto', '🏍️'], ['vélo', '🚲'], ['radio', '📻'], ['judo', '🥋'], ['bébé', '👶'], ['café', '☕'], ['bol', '🥣'],
+    ['sac', '🎒'], ['bus', '🚌'], ['piano', '🎹'], ['panda', '🐼'], ['kimono', '👘'], ['cactus', '🌵']],
+  long: [['lune', '🌙'], ['robe', '👗'], ['tomate', '🍅'], ['salade', '🥗'], ['banane', '🍌'], ['cabane', '🛖'], ['pirate', '🏴‍☠️'],
+    ['tulipe', '🌷'], ['poule', '🐔'], ['mouton', '🐑'], ['lapin', '🐰'], ['sapin', '🎄'], ['cochon', '🐷'], ['vache', '🐄'],
+    ['mouche', '🪰'], ['lion', '🦁'], ['camion', '🚚'], ['avion', '✈️'], ['savon', '🧼'], ['citron', '🍋'], ['tortue', '🐢'], ['girafe', '🦒']],
+}).map(([k, list]) => [k, list.map(([w, e]) => ({ w, e }))]));
+
 // Lire, niveau 6 : l'image, le mot juste, et deux mots qui lui ressemblent.
 export const LOOKALIKES = [
   ['🐔', 'poule', 'boule', 'foule'], ['🎈', 'ballon', 'balcon', 'bâton'], ['🐑', 'mouton', 'bouton', 'menton'],
