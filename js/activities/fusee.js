@@ -10,6 +10,7 @@ const LEVELS = [
   { full: 10, max: 10, len: 4, holes: [3] },
   { full: 10, max: 10, len: 4, holes: [1, 2, 3] },
   { full: 15, min: 12, max: 20, len: 4, holes: [1, 2, 3] },
+  { full: 20, min: 20, max: 40, len: 5, holes: [1, 2, 3, 4] },
 ];
 
 const rocket = () => el('div', { class: 'rocket', 'aria-hidden': 'true' }, el('span', {}, '🚀'));
@@ -103,7 +104,7 @@ export default {
   emoji: '🚀',
   color: '#e53935',
   grades: ['GS', 'CP'],
-  maxLevel: 4,
+  maxLevel: 5,
   questions: 5,
   startLevel: g => ({ GS: 1, CP: 2 }[g] ?? 1),
 

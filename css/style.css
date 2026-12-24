@@ -239,20 +239,21 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 /* Memory */
 .mgrid {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: clamp(8px, 2vmin, 18px);
-  width: min(100%, calc(var(--cols) * 170px), calc((100dvh - 150px) / var(--rows) * var(--cols)));
+  grid-template-columns: repeat(var(--cols), var(--size));
+  gap: var(--gap);
 }
+.moves { background: var(--card); border-radius: 999px; padding: 4px 22px; box-shadow: var(--shadow); font-size: clamp(20px, 4.5vmin, 32px); font-weight: 900; }
+.stage:has(.mgrid) { gap: 12px; }
 .mcard { position: relative; aspect-ratio: 1; transform-style: preserve-3d; transition: transform .35s; }
 .mcard.flipped { transform: rotateY(180deg); }
 .mcard .face {
-  position: absolute; inset: 0; border-radius: 22px;
+  position: absolute; inset: 0; border-radius: min(22px, calc(var(--size) * .18));
   display: grid; place-items: center;
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
   box-shadow: var(--shadow);
 }
-.mcard .back { background: var(--accent); font-size: clamp(26px, 6vmin, 48px); }
-.mcard .front { background: var(--card); transform: rotateY(180deg); font-size: clamp(34px, 9vmin, 80px); }
+.mcard .back { background: var(--accent); font-size: calc(var(--size) * .36); }
+.mcard .front { background: var(--card); transform: rotateY(180deg); font-size: calc(var(--size) * .56); }
 .mcard.matched .front { background: #dff6dc; animation: pop .4s; }
 
 .stage { position: relative; }
@@ -284,7 +285,7 @@ body.speaking .mascot { animation: talk .35s ease-in-out infinite alternate; }
 .group { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: min(40vw, 300px);
   background: rgba(255, 255, 255, .65); border-radius: 22px; padding: 10px; font-size: clamp(28px, 6vmin, 52px); }
 .op { font-size: clamp(40px, 9vmin, 72px); font-weight: 900; color: var(--accent); }
-.equation { white-space: nowrap; font-size: clamp(56px, 14vmin, 120px); font-weight: 900; background: var(--card); border-radius: var(--radius); padding: 6px 36px; box-shadow: var(--shadow); }
+.equation { white-space: nowrap; font-size: clamp(44px, 14vmin, 120px); font-weight: 900; background: var(--card); border-radius: var(--radius); padding: 6px 36px; box-shadow: var(--shadow); }
 .tenframe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: var(--card); padding: 12px; border-radius: 22px; box-shadow: var(--shadow);
   width: min(90vw, 460px); }
 .tenframe span { aspect-ratio: 1; border-radius: 50%; border: 4px dashed rgba(59, 47, 92, .25); }

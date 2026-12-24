@@ -23,9 +23,9 @@ export default soundMatch({
   emoji: '👯',
   color: '#00897b',
   grades: ['GS', 'CP'],
-  // Niveau 1 : le début. 2 : la fin. 3 : l'un ou l'autre, avec 4 images.
+  // Niveau 1 : le début. 2 : la fin. 3 : l'un ou l'autre, avec 4 images. 4 : pareil, avec 6 images.
   round: level => ({
-    ...(level === 1 || (level === 3 && Math.random() < 0.5) ? START : END),
-    n: level === 3 ? 4 : 3,
+    ...(level === 1 || (level >= 3 && Math.random() < 0.5) ? START : END),
+    n: [3, 3, 4, 6][level - 1],
   }),
 });

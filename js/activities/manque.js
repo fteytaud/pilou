@@ -110,17 +110,17 @@ export default {
   emoji: '✋',
   color: '#ff7043',
   grades: ['GS', 'CP'],
-  maxLevel: 4,
+  maxLevel: 5,
   questions: 5,
   startLevel: g => ({ GS: 1, CP: 3 }[g] ?? 1),
 
   play(ctx) {
     const lvl = ctx.level;
     // Niveau 1 : une main (total de 2 à 5). 2 : un dé (3 à 6). 3 : deux mains (6 à 10).
-    // 4 : sans image, « 4 + ? = 7 ».
-    const kind = lvl === 2 ? 'die' : lvl === 4 ? 'written' : 'hand';
-    const total = lvl === 1 ? randInt(2, 5) : lvl === 2 ? randInt(3, 6) : randInt(6, 10);
-    const have = randInt(1, total - 1);
+    // 4 : sans image, « 4 + ? = 7 ». 5 : pareil, de 11 à 20 (« 8 + ? = 13 »).
+    const kind = lvl === 2 ? 'die' : lvl >= 4 ? 'written' : 'hand';
+    const total = lvl === 1 ? randInt(2, 5) : lvl === 2 ? randInt(3, 6) : lvl === 5 ? randInt(11, 20) : randInt(6, 10);
+    const have = lvl === 5 ? total - randInt(2, 9) : randInt(1, total - 1);
     const N = total - have;
     const unit = kind === 'die' ? 'points' : kind === 'hand' ? 'doigts' : '';
 

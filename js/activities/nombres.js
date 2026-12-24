@@ -1,6 +1,6 @@
 import { randInt, shuffle } from '../ui.js';
 
-const RANGES = [[1, 5], [1, 10], [1, 15], [1, 20], [1, 30]];
+const RANGES = [[1, 5], [1, 10], [1, 15], [1, 20], [1, 30], [20, 60], [50, 100]];
 
 function distractors(N, max, count) {
   const set = new Set();
@@ -20,7 +20,7 @@ export default {
   emoji: '🔢',
   color: '#ec407a',
   grades: ['GS', 'CP'],
-  maxLevel: 5,
+  maxLevel: 7,
   questions: 5,
   startLevel: g => ({ GS: 2, CP: 3 }[g] ?? 1),
 

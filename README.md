@@ -39,9 +39,9 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🐘 Grand ou petit ? | TPS, PS, MS | comparer des tailles | écarts de taille de plus en plus fins |
 | 🖐️ Un, deux, trois | TPS, PS | petites quantités | 1 à 3, puis 1 à 5 |
 | 👏 Les syllabes | MS, GS, CP | taper les syllabes d'un mot | mots de 2 → 3 → 4 syllabes |
-| 👂 Le premier son | GS, CP | son d'attaque | 2 → 3 → 4 images |
-| 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 images |
-| 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images |
+| 👂 Le premier son | GS, CP | son d'attaque | 2 → 3 → 4 → 6 images |
+| 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 → 6 images |
+| 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images → 6 images |
 | 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
 | 🗣️ Le son des lettres | GS, CP | le son que fait une lettre, et pas son nom (s fait « sss ») | voyelles et s, f, m, r, l → avec v, z, j, n, e → première lettre d'un mot → de la lettre à l'image |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
@@ -50,18 +50,18 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🍎 Compter | MS, GS, CP | dénombrer en touchant chaque objet | jusqu'à 5 → 10 → 15 → 20 |
 | 🤲 Donne-moi ! | MS, GS, CP | préparer une quantité demandée | jusqu'à 5, Pilou compte aussi → jusqu'à 10 → nombre à lire ou doigts à regarder → à l'oreille, de 11 à 19 |
 | ⚖️ Plus ou moins ? | MS, GS, CP | comparer deux quantités, sans se fier à la place qu'elles prennent | plus (écart net) → plus ou moins, jusqu'à 10 → avec « autant » → nombres écrits jusqu'à 20 |
-| 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 |
-| 🚀 La fusée | GS, CP | compter à rebours, jusqu'au décollage | de 5 à 1 → de 10 à 1 → nombre caché → jusqu'à 20 |
-| 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 |
+| 🎶 La comptine | MS, GS, CP | réciter la comptine, continuer à partir d'un nombre, nombre d'après / d'avant / caché | jusqu'à 10 → 15 → 20 → 30 → 50 → 100 |
+| 🚀 La fusée | GS, CP | compter à rebours, jusqu'au décollage | de 5 à 1 → de 10 à 1 → nombre caché → jusqu'à 20 → jusqu'à 40 |
+| 🔢 Les nombres | GS, CP | écriture chiffrée (12/21 proposés ensemble) | jusqu'à 5 → 10 → 15 → 20 → 30 → 60 → 100 |
 | 🔟 Dix et… | GS, CP | reconnaître les nombres de 11 à 19 (14, c'est 10 et 4) | jetons et nombres (11 à 16) → jetons (11 à 19) → à l'oreille, avec pièges (4, 41) |
-| ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main (2 à 5) → dé (3 à 6) → deux mains (6 à 10) → sans image (4 + ? = 7) |
-| ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 |
-| 🍬 Les petits problèmes | GS, CP | retirer, ajouter, partager, trouver combien sont partis | objets ≤ 5 → objets ≤ 10, l'enfant barre lui-même → partage équitable entre 2 ou 3 → sans les objets |
+| ✋ Combien il en manque ? | GS, CP | compléments avec les doigts et le dé (« je veux 5, j'en ai 2 ») | une main (2 à 5) → dé (3 à 6) → deux mains (6 à 10) → sans image (4 + ? = 7) → jusqu'à 20 (8 + ? = 13) |
+| ➕ Additions | GS, CP | réunir, calculer | images ≤ 5 → images ≤ 10 → écrit ≤ 10 → compléments à 10 → écrit ≤ 20 → soustractions ≤ 10 |
+| 🍬 Les petits problèmes | GS, CP | retirer, ajouter, partager, trouver combien sont partis | objets ≤ 5 → objets ≤ 10, l'enfant barre lui-même → partage équitable entre 2 ou 3 → sans les objets → jusqu'à 20 |
 | 🏁 La course | GS, CP | repérer un rang (premier, cinquième, dernier, avant-dernier), dans les deux sens | 5 animaux → jusqu'au 5e, sens variable → 8 animaux, avant-dernier → dire la place d'un animal |
 | 🔷 La chasse aux formes | GS, CP | reconnaître carré, rectangle, triangle et disque, même tournés | une forme parmi 4 → toutes les mêmes parmi 8 → parmi 12 avec losanges et ovales → devinettes (« j'ai 3 côtés ») |
 | 🧭 Le chemin de Pilou | GS, CP | gauche, droite, haut, bas ; coder et suivre un déplacement | flèches en direct → préparer les flèches puis lancer → avec des arbres à contourner → trouver la case d'arrivée |
-| 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… |
-| 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 cartes |
+| 🔴 Les suites | MS, GS, CP | logique, algorithmes | AB → AAB/ABB → ABC → AABB… → ABAC, ABCD → symbole caché au milieu |
+| 🃏 Memory | tous | mémoire, attention | 4 → 6 → 8 → 12 → 16 → 20 → 24 → 30 cartes, avec un compteur de coups |
 
 **🗺️ La carte** : jusqu'à 9 jeux (TPS, PS), ils sont tous affichés. Au-delà (MS, GS, CP), ils sont rangés par thème
 (`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.

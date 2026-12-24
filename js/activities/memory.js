@@ -1,7 +1,26 @@
 import { ANIMALS, OBJECTS } from '../data.js';
 import { el, sample, shuffle, sleep } from '../ui.js';
 
-const LAYOUT = { 4: [2, 2], 6: [3, 2], 8: [4, 2], 12: [4, 3], 16: [4, 4] };
+const PAIRS = [2, 3, 4, 6, 8, 10, 12, 15];
+
+/** Choisit le nombre de colonnes qui donne les plus grandes cartes dans la place disponible. */
+function fit(grid, n) {
+  const stage = grid.parentNode;
+  const w = stage.clientWidth;
+  // Sous la barre du haut et le compteur, avec une petite marge en bas.
+  const h = innerHeight - stage.getBoundingClientRect().top - grid.previousSibling.offsetHeight - 36;
+  const gap = Math.max(6, Math.min(16, Math.min(innerWidth, innerHeight) * 0.02));
+  let best = { size: 0 };
+  for (let cols = 2; cols <= n / 2; cols++) {
+    if (n % cols) continue;
+    const rows = n / cols;
+    const size = Math.min(170, (w - gap * (cols - 1)) / cols, (h - gap * (rows - 1)) / rows);
+    if (size > best.size) best = { size, cols };
+  }
+  grid.style.setProperty('--cols', best.cols);
+  grid.style.setProperty('--size', `${Math.floor(best.size)}px`);
+  grid.style.setProperty('--gap', `${gap}px`);
+}
 
 export default {
   id: 'memory',
@@ -9,21 +28,24 @@ export default {
   emoji: '🃏',
   color: '#7e57c2',
   grades: ['TPS', 'PS', 'MS', 'GS', 'CP'],
-  maxLevel: 5,
+  maxLevel: PAIRS.length,
   questions: 1,
   levelUpAfter: 1, // une seule partie par séance : une partie réussie suffit pour ajouter des cartes
   startLevel: g => ({ TPS: 1, PS: 2, MS: 3, GS: 3, CP: 4 }[g] ?? 1),
 
   play(ctx) {
     return new Promise(resolve => {
-      const pairs = [2, 3, 4, 6, 8][ctx.level - 1];
+      const pairs = PAIRS[ctx.level - 1];
       const chosen = sample([...ANIMALS, ...OBJECTS], pairs);
       const deck = shuffle([...chosen, ...chosen]);
-      const [cols, rows] = LAYOUT[deck.length];
       let first = null;
       let lock = false;
       let found = 0;
       let mistakes = 0;
+      let moves = 0; // un coup = deux cartes retournées
+      const counter = el('div', { class: 'moves' });
+      const showMoves = () => { counter.textContent = `👆 ${moves} coup${moves > 1 ? 's' : ''}`; };
+      showMoves();
 
       const ask = () => ctx.say('Retourne les cartes et trouve les paires !');
       ctx.setReplay(ask);
@@ -39,6 +61,8 @@ export default {
             if (!first) { first = { card, item }; return; }
             const a = first;
             first = null;
+            moves++;
+            showMoves();
             if (a.item === item) {
               a.card.classList.add('matched');
               card.classList.add('matched');
@@ -47,9 +71,10 @@ export default {
               if (found === pairs) {
                 await ctx.say(item.name);
                 await sleep(300);
-                await ctx.praise('Tu as trouvé toutes les paires !');
-                // Les premiers retournements sont forcément au hasard : on tolère une erreur par paire, plus une.
-                resolve({ firstTry: mistakes <= pairs + 1 });
+                await ctx.praise('Tu as trouvé toutes les paires !', `En ${moves} coups !`);
+                // Les premiers retournements sont forcément au hasard : on tolère une erreur par paire, plus une
+                // (et un peu plus au-delà de 16 cartes).
+                resolve({ firstTry: mistakes <= (pairs > 8 ? pairs * 1.5 : pairs + 1) });
               } else {
                 ctx.say(item.name);
               }
@@ -67,7 +92,11 @@ export default {
         el('span', { class: 'face front' }, item.e));
         return card;
       });
-      ctx.stage.append(el('div', { class: 'mgrid', style: { '--cols': cols, '--rows': rows } }, cards));
+      const grid = el('div', { class: 'mgrid' }, cards);
+      ctx.stage.append(counter, grid);
+      const refit = () => { if (grid.isConnected) fit(grid, deck.length); else removeEventListener('resize', refit); };
+      addEventListener('resize', refit);
+      refit();
     });
   },
 };

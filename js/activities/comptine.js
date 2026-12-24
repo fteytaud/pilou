@@ -2,12 +2,14 @@
 // trouver le nombre qui vient après, avant, ou celui qui manque.
 import { el, pick, randInt, sample, shuffle, sleep, animate } from '../ui.js';
 
-// Par niveau : jusqu'où on va, et la grille « touche les nombres dans l'ordre ».
+// Par niveau : jusqu'où on va (à partir de `min`), et la grille « touche les nombres dans l'ordre ».
 const LEVELS = [
   { max: 10, grid: 10, ordered: true },
   { max: 15, grid: 10, ordered: false },
   { max: 20, grid: 15, ordered: false },
   { max: 30, grid: 20, ordered: false },
+  { min: 20, max: 50, from: 21, grid: 20, ordered: false },
+  { min: 50, max: 100, from: 61, grid: 20, ordered: false },
 ];
 
 /** Pilou récite les nombres affichés, en allumant chacun à son tour. S'arrête dès que `active()` est faux. */
@@ -21,13 +23,14 @@ export async function recite(ctx, tiles, values, active) {
   }
 }
 
-/** Touche les nombres dans l'ordre, de 1 à n, en comptant à voix haute. */
-function inOrder(ctx, n, ordered) {
+/** Touche les nombres dans l'ordre, `count` nombres à partir de `from`, en comptant à voix haute. */
+function inOrder(ctx, count, ordered, from = 1) {
   return new Promise(resolve => {
-    let next = 1;
+    const n = from + count - 1;
+    let next = from;
     let mistakes = 0;
     const tiles = [];
-    const nums = Array.from({ length: n }, (_, i) => i + 1);
+    const nums = Array.from({ length: count }, (_, i) => from + i);
     const grid = el('div', { class: 'num-grid', style: { '--cols': 5 } }, (ordered ? nums : shuffle(nums)).map(v => {
       const b = el('button', {
         class: 'num-tile',
@@ -47,7 +50,7 @@ function inOrder(ctx, n, ordered) {
             mistakes++;
             animate(b, 'shake');
             ctx.sfx.oops();
-            ctx.say(next === 1 ? `Ça, c'est ${v}. Cherche 1.` : `Ça, c'est ${v}. Après ${next - 1}, cherche ${next}.`);
+            ctx.say(next === from ? `Ça, c'est ${v}. Cherche ${from}.` : `Ça, c'est ${v}. Après ${next - 1}, cherche ${next}.`);
             if (mistakes >= 2) tiles.find(t => Number(t.textContent) === next)?.classList.add('hint');
           }
         },
@@ -57,7 +60,7 @@ function inOrder(ctx, n, ordered) {
     }));
     const q = ordered
       ? `Compte avec moi ! Touche les nombres dans l'ordre, de 1 jusqu'à ${n}.`
-      : `Touche les nombres dans l'ordre : 1, 2, 3… jusqu'à ${n} !`;
+      : `Touche les nombres dans l'ordre : ${from}, ${from + 1}, ${from + 2}… jusqu'à ${n} !`;
     ctx.setReplay(() => ctx.say(q));
     ctx.say(q);
     ctx.stage.append(grid);
@@ -105,7 +108,7 @@ export default {
   emoji: '🎶',
   color: '#5c6bc0',
   grades: ['MS', 'GS', 'CP'],
-  maxLevel: 4,
+  maxLevel: 6,
   questions: 5,
   startLevel: g => ({ MS: 1, GS: 1, CP: 3 }[g] ?? 1),
   play(ctx) {
@@ -114,7 +117,7 @@ export default {
     if (ctx.stage.dataset.q === undefined) ctx.stage.dataset.q = 0;
     const i = Number(ctx.stage.dataset.q);
     ctx.stage.dataset.q = i + 1;
-    if (i === 0) return inOrder(ctx, L.grid, L.ordered);
+    if (i === 0) return inOrder(ctx, L.grid, L.ordered, L.from);
 
     const kinds = ctx.level === 1 ? ['next1'] : ctx.level === 2 ? ['next'] : ctx.level === 3 ? ['next', 'gap'] : ['next', 'gap', 'before'];
     const kind = pick(kinds);
@@ -127,18 +130,18 @@ export default {
     }
     if (kind === 'next') {
       // À partir d'un nombre : « 7, 8, 9… et après ? »
-      const a = randInt(2, L.max - 3);
+      const a = randInt(L.min ?? 2, L.max - 3);
       const values = [a, a + 1, a + 2, a + 3];
       return question(ctx, { values, hole: 3, answer: a + 3, max: L.max, extra: [a + 2], q: 'Et après ?', good: `Après ${a + 2}, il y a ${a + 3}.` });
     }
     if (kind === 'gap') {
-      const a = randInt(1, L.max - 4);
+      const a = randInt(L.min ?? 1, L.max - 4);
       const values = [a, a + 1, a + 2, a + 3, a + 4];
       const hole = randInt(1, 3);
       return question(ctx, { values, hole, answer: a + hole, max: L.max, q: 'Quel nombre est caché ?', good: `C'est ${a + hole} !` });
     }
     // 'before' : le nombre juste avant.
-    const a = randInt(2, L.max - 3);
+    const a = randInt(L.min ?? 2, L.max - 3);
     const values = [a, a + 1, a + 2, a + 3];
     return question(ctx, { values, hole: 0, answer: a, max: L.max, extra: [a + 2], q: `Quel nombre vient juste avant ${a + 1} ?`, good: `Avant ${a + 1}, il y a ${a}.` });
   },

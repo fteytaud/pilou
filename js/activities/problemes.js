@@ -1,5 +1,5 @@
 // Les petits problèmes : retirer, ajouter, partager, et trouver la partie qui a disparu.
-// L'enfant agit d'abord sur les objets (il les barre, il les distribue) ; au niveau 4
+// L'enfant agit d'abord sur les objets (il les barre, il les distribue) ; à partir du niveau 4
 // il n'a plus que les nombres, et les objets reviennent s'il se trompe.
 import { el, pick, randInt, sample, shuffle } from '../ui.js';
 
@@ -31,8 +31,8 @@ const PARTAGES = [
 const KIDS = ['👧', '👦', '🧒'];
 
 /** Trois réponses : la bonne, et des voisines ou un nombre de l'énoncé. */
-function options(N, traps = []) {
-  const ok = x => x >= 0 && x <= 10 && x !== N;
+function options(N, traps = [], max = 10) {
+  const ok = x => x >= 0 && x <= max && x !== N;
   const trap = shuffle(traps.filter(ok)).slice(0, 1);
   const near = sample([N - 2, N - 1, N + 1, N + 2].filter(x => ok(x) && !trap.includes(x)), 2 - trap.length);
   return [N, ...trap, ...near].sort((a, b) => a - b);
@@ -40,7 +40,7 @@ function options(N, traps = []) {
 
 /** Choisit un problème : sorte, quantités, réponse, phrases. */
 function draw(lvl) {
-  const kind = { 1: ['retrait', 'retrait', 'ajout'], 2: ['retrait', 'retrait', 'ajout'], 3: ['partage'], 4: ['retrait', 'ajout', 'parti', 'parti'] }[lvl];
+  const kind = { 1: ['retrait', 'retrait', 'ajout'], 2: ['retrait', 'retrait', 'ajout'], 3: ['partage'], 4: ['retrait', 'ajout', 'parti', 'parti'], 5: ['retrait', 'ajout', 'parti'] }[lvl];
   const type = pick(kind);
   if (type === 'partage') {
     const d = pick([2, 2, 3]);
@@ -49,15 +49,15 @@ function draw(lvl) {
     const s = pick(PARTAGES);
     return { type, e: s.e, n, d, answer: each, traps: [d], text: [...s.t(n, d), 'Chacun doit en avoir autant.', 'Combien en aura chaque enfant ?'] };
   }
-  const max = lvl === 1 ? 5 : 10;
-  const total = randInt(lvl === 1 ? 3 : 5, max);
+  const big = lvl === 5; // de 11 à 20, en ajoutant ou en retirant 9 au plus
+  const total = big ? randInt(11, 20) : lvl === 1 ? randInt(3, 5) : randInt(5, 10);
   if (type === 'ajout') {
     const s = pick(AJOUTS);
-    const n = randInt(2, total - 1);
+    const n = big ? total - randInt(2, 9) : randInt(2, total - 1);
     const k = total - n;
     return { type, e: s.e, n, k, answer: total, traps: [], text: s.t(n, k) };
   }
-  const k = randInt(1, total - 1);
+  const k = big ? randInt(2, 9) : randInt(1, total - 1);
   if (type === 'retrait') {
     const s = pick(RETRAITS);
     return { type, e: s.e, n: total, k, answer: total - k, traps: [k], text: s.t(total, k) };
@@ -114,7 +114,7 @@ function sharing(ctx, p) {
   };
 }
 
-/** Niveau 4 : seulement les nombres de l'histoire. */
+/** Niveaux 4 et 5 : seulement les nombres de l'histoire. */
 function numbers(p) {
   const chip = (n, sign = '') => el('span', { class: 'pb-chip' }, `${sign}${n} `, el('span', {}, p.e));
   const parts = p.type === 'parti' ? [chip(p.n), el('span', {}, '➜'), chip(p.n - p.k)]
@@ -142,7 +142,7 @@ export default {
   emoji: '🍬',
   color: '#c2185b',
   grades: ['GS', 'CP'],
-  maxLevel: 4,
+  maxLevel: 5,
   questions: 5,
   startLevel: g => ({ GS: 1, CP: 2 }[g] ?? 1),
 
@@ -151,7 +151,7 @@ export default {
     const p = draw(lvl);
     const act = lvl === 3 || (lvl === 2 && p.type === 'retrait');
     const scene = p.type === 'partage' ? sharing(ctx, p) : objects(ctx, p, act);
-    const box = el('div', { class: 'pb-scene' }, lvl === 4 ? numbers(p) : scene.node);
+    const box = el('div', { class: 'pb-scene' }, lvl >= 4 ? numbers(p) : scene.node);
     ctx.stage.append(box);
 
     const [start, event, question] = p.text;
@@ -168,7 +168,7 @@ export default {
     tell();
 
     return ctx.choice({
-      items: options(p.answer, p.traps),
+      items: options(p.answer, p.traps, lvl === 5 ? 20 : 10),
       cardClass: 'num',
       render: x => String(x),
       isCorrect: x => x === p.answer,
