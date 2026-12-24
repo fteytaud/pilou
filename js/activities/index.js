@@ -10,6 +10,7 @@ import sonInitial from './son-initial.js';
 import rimes from './rimes.js';
 import motsJumeaux from './mots-jumeaux.js';
 import lettres from './lettres.js';
+import loto from './loto.js';
 import sonLettres from './son-lettres.js';
 import tracer from './tracer.js';
 import lire from './lire.js';
@@ -40,7 +41,7 @@ import familles from './familles.js';
 // L'ordre est celui de la carte (et de chaque thème).
 export const ACTIVITIES = [
   imagier, ouest, couleurs, formes, ombres, grandPetit, petitsNombres,
-  syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, construire, joursSaisons,
+  syllabes, sonInitial, rimes, motsJumeaux, lettres, loto, sonLettres, tracer, lire, construire, joursSaisons,
   compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, manque, additions, problemes, rang, chasseFormes, chemin, suites, sudoku,
   memory, memoryNombres, familles,
 ];
@@ -48,7 +49,7 @@ export const ACTIVITIES = [
 // Les thèmes de la carte, pour les classes qui ont beaucoup de jeux.
 // Un jeu oublié ici se retrouve dans le dernier thème.
 export const THEMES = [
-  { title: 'Les lettres et les sons', emoji: '📚', color: '#5e35b1', games: [syllabes, sonInitial, rimes, motsJumeaux, lettres, sonLettres, tracer, lire, construire] },
+  { title: 'Les lettres et les sons', emoji: '📚', color: '#5e35b1', games: [syllabes, sonInitial, rimes, motsJumeaux, lettres, loto, sonLettres, tracer, lire, construire] },
   { title: 'Compter et comparer', emoji: '🎲', color: '#1565c0', games: [petitsNombres, compter, donne, plusMoins, bataille, oie, comptine, fusee, nombres, dixEt, memoryNombres] },
   { title: 'Les calculs', emoji: '🧮', color: '#c62828', games: [manque, additions, problemes] },
   { title: "Les formes et l'espace", emoji: '📐', color: '#2e7d32', games: [formes, ombres, grandPetit, rang, chasseFormes, chemin] },

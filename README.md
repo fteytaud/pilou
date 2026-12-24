@@ -43,6 +43,7 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 | 🎵 Les rimes | GS, CP | son final | 2 → 3 → 4 → 6 images |
 | 👯 Les mots jumeaux | GS, CP | même syllabe au début (moto / mobilier) ou à la fin (bateau / manteau) | début → fin → les deux, 4 images → 6 images |
 | 🔤 Les lettres | MS, GS, CP | reconnaître les lettres (b/d/p/q proposées ensemble) | majuscules → minuscules → associer MAJ/min → cursive → associer script/cursive |
+| 🎯 Le loto des lettres | MS, GS, CP | reconnaître une lettre à son nom, en jouant contre Pilou | majuscules → minuscules → lettres qui se ressemblent (b, d, p, q…) → lettres attachées → majuscule montrée, à trouver en attaché |
 | 🗣️ Le son des lettres | GS, CP | le son que fait une lettre, et pas son nom (s fait « sss ») | voyelles et s, f, m, r, l → avec v, z, j, n, e → première lettre d'un mot → de la lettre à l'image |
 | ✏️ Tracer | MS, GS, CP | tracer au doigt sur un modèle | lettres simples → majuscules → chiffres → minuscules → minuscules attachées |
 | 📖 Lire | GS, CP | combinatoire puis lecture de mots | syllabes → mots simples → sons complexes (ou, on, ch…) → mots longs → mots en cursive → mots qui se ressemblent (poule / boule) → petites phrases |
@@ -73,11 +74,11 @@ Elles sont enregistrées automatiquement après chaque question. Pour les passer
 (`THEMES` dans `js/activities/index.js`) : lettres et sons, compter et comparer, calculs, formes et espace, découvrir et jouer.
 
 **🚀 Le parcours** (bouton en haut de la carte) : 4 jeux tirés au hasard parmi ceux de la classe de l'enfant, 2 questions chacun,
-en alternant langage et maths (sans l'imagier, les memory, les 7 familles, la bataille, le jeu de l'oie ni le sudoku). Chaque jeu garde et fait évoluer son propre niveau.
+en alternant langage et maths (sans l'imagier, les memory, les 7 familles, la bataille, le jeu de l'oie, le loto ni le sudoku). Chaque jeu garde et fait évoluer son propre niveau.
 
-**Séance** : 5 questions (une partie pour les memory, les 7 familles, la bataille et le jeu de l'oie, deux grilles pour le sudoku, moins de questions pour l'imagier), puis un autocollant pour l'album.
+**Séance** : 5 questions (une partie pour les memory, les 7 familles, la bataille, le loto et le jeu de l'oie, deux grilles pour le sudoku, moins de questions pour l'imagier), puis un autocollant pour l'album.
 Quand l'album est complet (48 autocollants), l'enfant gagne un trophée et un nouvel album commence ; ses niveaux et ses progrès ne changent pas.
-**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (2 grilles réussies pour le sudoku, 1 partie réussie pour les memory, les 7 familles, la bataille et le jeu de l'oie), −1 après 2 difficultés d'affilée.
+**Niveau adaptatif** : +1 après 3 réussites du premier coup d'affilée (2 grilles réussies pour le sudoku, 1 partie réussie pour les memory, les 7 familles, la bataille, le loto et le jeu de l'oie), −1 après 2 difficultés d'affilée.
 La montée de niveau est annoncée à l'enfant.
 On peut aussi le régler à la main dans *Espace parents → Progrès*.
 **Limite quotidienne** : réglable par enfant (Pilou « va dormir » quand elle est atteinte).
