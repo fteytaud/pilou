@@ -108,7 +108,7 @@ function island(p, a, back) {
 
 /** `back` : l'écran (carte ou thème) d'où l'on vient. */
 function play(p, a, back) {
-  runSession({ activity: a, profile: p, root, onExit: back, onDone: ({ leveledUp }) => reward(p, a, back, leveledUp) });
+  runSession({ activity: a, profile: p, root, onExit: back, onDone: ({ leveledUp, careless }) => (careless ? stickerLost(p, a, back) : reward(p, a, back, leveledUp)) });
 }
 
 /* ---------- Récompense ---------- */
@@ -141,6 +141,23 @@ function reward(p, a, back, leveledUp = false) {
   sfx.win();
   confetti(40);
   sayAll([`Bravo ${p.name} ! Tu as gagné un autocollant !`, leveledUp && 'Et tu passes au niveau supérieur !']);
+}
+
+/** Trop d'erreurs : pas de nouvel autocollant, et le dernier gagné s'en va (jamais un trophée). */
+function stickerLost(p, a, back) {
+  const lost = p.stickers.pop();
+  save();
+  const text = lost ? 'Tu perds un autocollant.' : "Pas d'autocollant cette fois.";
+  screen('reward',
+    el('div', { class: `sticker-big${lost ? ' lost' : ''}` }, lost ?? '🦉'),
+    el('h2', {}, "Beaucoup d'erreurs…"),
+    el('p', {}, text),
+    el('p', {}, 'Réfléchis bien avant de toucher, et tu en gagneras un autre !'),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn-big', onClick: () => (limitReached(p) ? map(p) : play(p, a, back)) }, '🔁 Je réessaie'),
+      el('button', { class: 'btn-big alt', onClick: back }, '🗺️ La carte')));
+  sfx.oops();
+  sayAll([`Oh, il y a eu beaucoup d'erreurs. ${text}`, 'Réfléchis bien avant de toucher, et tu en gagneras un autre !']);
 }
 
 /** Le dernier autocollant de l'album : on fête le trophée. */

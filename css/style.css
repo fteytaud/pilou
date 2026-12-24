@@ -360,6 +360,9 @@ b.unit { color: #e53935; }
 .reward p { font-size: clamp(20px, 3.5vmin, 28px); margin: 0 0 10px; }
 .sticker-big { font-size: clamp(120px, 30vmin, 220px); animation: spinin .9s cubic-bezier(.2, 1.6, .4, 1); }
 
+.sticker-big.lost { animation: lost 1.6s .4s ease-in both; }
+@keyframes lost { to { transform: translateY(20px) rotate(-14deg) scale(.8); filter: grayscale(1); opacity: .35; } }
+
 .btn-pill { white-space: nowrap; }
 @media (max-width: 480px) {
   .cups { display: none; }

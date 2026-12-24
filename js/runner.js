@@ -36,6 +36,14 @@ async function levelUpBanner(stage) {
   banner.remove();
 }
 
+async function carefulBanner(stage) {
+  const banner = el('div', { class: 'levelup careful' }, '🤔 Prends ton temps !');
+  stage.replaceChildren(banner);
+  await say('Prends ton temps, et réfléchis avant de toucher. Si tu te trompes trop, tu perds un autocollant !');
+  await sleep(300);
+  banner.remove();
+}
+
 /** Annonce le jeu suivant pendant un parcours. */
 async function stepBanner(stage, game) {
   const banner = el('div', { class: 'levelup step' }, el('span', {}, game.emoji), ' ', game.title);
@@ -45,6 +53,11 @@ async function stepBanner(stage, game) {
   await sleep(400);
   banner.remove();
 }
+
+// Répondre au hasard fait perdre un autocollant (GS et CP seulement : les petits ont le droit de tâtonner).
+const CAREFUL_GRADES = ['GS', 'CP', 'TOUT'];
+const MAX_ERRORS = 0.8; // erreurs par question : 4 pour une séance de 5
+const PER_QUESTION = 2; // au-delà, la bonne carte clignote déjà : on ne compte plus
 
 /**
  * Une séance. Si l'activité a un `plan(profile)` (le parcours), chaque question vient
@@ -56,6 +69,9 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
   const total = steps?.length ?? activity.questions ?? 5;
   let alive = true;
   let replay = null;
+  // Seules les questions à choix comptent : les jeux d'une seule partie n'ont pas assez de questions.
+  const limit = CAREFUL_GRADES.includes(profile.grade) && total >= 4 ? Math.ceil(total * MAX_ERRORS) : Infinity;
+  let errors = 0;
 
   const stars = Array.from({ length: total }, () => el('span', { class: 'star' }));
   const stage = el('div', { class: 'stage' });
@@ -93,6 +109,7 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
 
   (async () => {
     let leveledUp = false;
+    let warned = false;
     await sleep(300);
     for (let i = 0; i < total; i++) {
       if (!alive) return;
@@ -105,10 +122,12 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
         if (!alive) return;
       }
       ctx.level = gst.level;
+      ctx.wrong = 0;
       stage.replaceChildren();
       replay = null;
       const res = await game.play(ctx);
       if (!alive) return;
+      errors += Math.min(ctx.wrong, PER_QUESTION);
       stars[i].classList.add(res.firstTry ? 'gold' : 'silver');
       animate(stars[i], 'pop');
       const change = adapt(gst, res.firstTry, game);
@@ -120,11 +139,16 @@ export function runSession({ activity, profile, root, onDone, onExit }) {
         // En fin de séance, c'est l'écran de récompense qui l'annonce.
         if (i < total - 1 && alive) await levelUpBanner(stage);
       }
+      // Toujours un avertissement avant de perdre : une question ajoute au plus PER_QUESTION erreurs.
+      if (!warned && errors >= limit - PER_QUESTION && errors < limit && i < total - 1 && alive) {
+        warned = true;
+        await carefulBanner(stage);
+      }
     }
     if (!alive) return;
     st.sessions++;
     countSession(profile);
-    onDone({ leveledUp });
+    onDone({ leveledUp, careless: errors >= limit });
   })();
 }
 
@@ -151,6 +175,7 @@ function choice(ctx, { items, render, isCorrect, cols, cardClass = '', onGood, o
             resolve({ firstTry: tries === 0 });
           } else {
             tries++;
+            ctx.wrong++;
             b.classList.add('wrong');
             if (tries >= hintAfter) buttons[items.findIndex(isCorrect)].classList.add('hint');
             await (onWrong ? onWrong(item) : ctx.retry());
